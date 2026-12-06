@@ -56,4 +56,12 @@ describe("workflow run: scripts", () => {
     expect(load("ci.yml").permissions).toEqual({ contents: "read" });
     expect(load("ci-weekly.yml").permissions).toEqual({ contents: "read" });
   });
+
+  it("every deploy.yml sync that deletes and is not narrowed to assets excludes content/*", () => {
+    const syncs = scripts("deploy.yml").filter(
+      (s) => s.text.includes("aws s3 sync") && s.text.includes("--delete") && !s.text.includes('--exclude "*"'),
+    );
+    expect(syncs).toHaveLength(2);
+    expect(syncs.filter((s) => !s.text.includes('--exclude "content/*"')).map((s) => s.label)).toEqual([]);
+  });
 });
