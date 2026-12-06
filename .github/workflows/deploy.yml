@@ -94,6 +94,7 @@ jobs:
             --exact-timestamps \
             --exclude "assets/*" \
             --exclude "schema/*" \
+            --exclude "content/*" \
             --cache-control "no-cache"
 
       - name: Upload route objects (extensionless, no-cache)
@@ -166,6 +167,7 @@ jobs:
             --exact-timestamps \
             --exclude "assets/*" \
             --exclude "schema/*" \
+            --exclude "content/*" \
             --cache-control "no-cache"
 
       - name: Upload route objects (extensionless, no-cache)
