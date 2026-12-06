@@ -1,3 +1,6 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { basename, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain ESM, no declaration file
 import { REDACTION_RULES } from "../../scripts/redaction-rules.mjs";
@@ -49,4 +52,24 @@ describe("redaction shapes", () => {
       expect(hits).toEqual([]);
     });
   }
+});
+
+describe("tracked files hold no account id", () => {
+  const root = resolve(__dirname, "../../..");
+  const rule = (REDACTION_RULES as { name: string; pattern: RegExp }[]).find((r) => r.name === "AWS account ID");
+  if (!rule) throw new Error("no rule named AWS account ID");
+  const fixture = ["1234", "5678", "9012"].join("");
+
+  it("only the parity self-test fixture matches", () => {
+    const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
+    const hits: string[] = [];
+    for (const file of files) {
+      if (basename(file) === "package-lock.json") continue;
+      const bytes = readFileSync(resolve(root, file));
+      if (bytes.includes(0)) continue;
+      const found = [...bytes.toString("utf8").matchAll(new RegExp(rule.pattern.source, "g"))];
+      if (found.some((m) => m[0] !== fixture)) hits.push(file);
+    }
+    expect(hits).toEqual([]);
+  });
 });
