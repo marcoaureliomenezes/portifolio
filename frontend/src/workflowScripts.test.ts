@@ -22,11 +22,15 @@ function walk(node: unknown, path: string[], file: string, out: Script[]): void 
   }
 }
 
-function scripts(file: string): Script[] {
+function load(file: string): Record<string, unknown> {
   const doc = parseDocument(readFileSync(resolve(dir, file), "utf8"));
   expect(doc.errors).toEqual([]);
+  return doc.toJS();
+}
+
+function scripts(file: string): Script[] {
   const out: Script[] = [];
-  walk(doc.toJS(), [], file, out);
+  walk(load(file), [], file, out);
   return out;
 }
 
@@ -42,5 +46,14 @@ describe("workflow run: scripts", () => {
   it("hold no ${{ }} expression", () => {
     const hits = files.flatMap(scripts).filter((s) => s.text.includes("${{")).map((s) => s.label);
     expect(hits).toEqual([]);
+  });
+
+  it.each(files)("%s declares top-level permissions", (file) => {
+    expect(load(file)).toHaveProperty("permissions");
+  });
+
+  it("ci.yml and ci-weekly.yml hold exactly contents: read", () => {
+    expect(load("ci.yml").permissions).toEqual({ contents: "read" });
+    expect(load("ci-weekly.yml").permissions).toEqual({ contents: "read" });
   });
 });
