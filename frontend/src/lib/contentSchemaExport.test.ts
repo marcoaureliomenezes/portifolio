@@ -142,6 +142,31 @@ describe("content schema export (site-content.schema.json)", () => {
     walk(contract, "$", "");
     expect(stray).toEqual([]);
   });
+
+  it("declares exactly the 7 prose paths as text/plain, with no x- keyword", () => {
+    type Node = { properties?: Record<string, Node>; items?: Node; oneOf?: Node[]; anyOf?: Node[]; contentMediaType?: string };
+    const found: { path: string; value: unknown }[] = [];
+    const walk = (node: Node | undefined, path: string) => {
+      if (!node || typeof node !== "object") return;
+      if ("contentMediaType" in node) found.push({ path, value: node.contentMediaType });
+      for (const [k, v] of Object.entries(node.properties ?? {})) walk(v, path ? `${path}.${k}` : k);
+      walk(node.items, `${path}[]`);
+      for (const b of [...(node.oneOf ?? []), ...(node.anyOf ?? [])]) walk(b, path);
+    };
+    walk(contract, "");
+    expect([...new Set(found.map((f) => f.path))].sort()).toEqual([
+      "certifications[].description",
+      "experiences[].roles[].highlightProject.body",
+      "experiences[].roles[].responsibilities[]",
+      "projectsV2.list[].sections[].body",
+      "projectsV2.list[].sections[].code",
+      "resume.full",
+      "resume.short",
+    ]);
+    expect(found).toHaveLength(11);
+    expect(found.every((f) => f.value === "text/plain")).toBe(true);
+    expect(JSON.stringify(contract)).not.toContain('"x-');
+  });
 });
 
 describe("committed locale content", () => {
