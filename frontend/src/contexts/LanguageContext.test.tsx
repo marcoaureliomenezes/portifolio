@@ -323,3 +323,89 @@ describe("LanguageProvider — document.documentElement.lang", () => {
     }
   });
 });
+
+// -------------------------------------------------------------------------
+// A failed content load never blanks the site (AC3.1, AC3.2).
+// Both failure shapes: a non-OK status, and status 200 with an HTML body
+// (the CDN's fallback for a missing object).
+// -------------------------------------------------------------------------
+
+const FAILURES: Array<[string, () => Response]> = [
+  ["status 404", () => new Response("not found", { status: 404 })],
+  [
+    "status 200 with an HTML body",
+    () =>
+      new Response("<!doctype html>", {
+        status: 200,
+        headers: { "Content-Type": "text/html" },
+      }),
+  ],
+];
+
+function ContentDisplay() {
+  const { content } = useContext(LanguageContext);
+  return <span data-testid="title">{content.header.title}</span>;
+}
+
+describe("LanguageProvider — failed loads (AC3.1, AC3.2)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+  });
+
+  it.each(FAILURES)(
+    "first load, en.json %s → one English alert, no children (AC3.2)",
+    async (_name, failure) => {
+      vi.stubGlobal("fetch", () => Promise.resolve(failure()));
+
+      render(
+        <LanguageProvider initialLanguage="pt">
+          <span data-testid="child">child</span>
+        </LanguageProvider>,
+      );
+
+      const alert = await screen.findByRole("alert");
+      expect(alert.textContent).toBe(
+        "Could not load the site. Please reload the page.",
+      );
+      expect(alert.getAttribute("lang")).toBe("en");
+      expect(screen.queryByTestId("child")).toBeNull();
+    },
+  );
+
+  it.each(FAILURES)(
+    "switch to de, de.json %s → language, storage, <html lang> and content unchanged (AC3.1)",
+    async (_name, failure) => {
+      const user = userEvent.setup();
+      const setupFetch = globalThis.fetch;
+      localStorage.setItem("lang", "pt");
+      document.documentElement.lang = "pt-BR";
+
+      render(
+        <LanguageProvider initialLanguage="pt">
+          <LanguageDisplay />
+          <ContentDisplay />
+        </LanguageProvider>,
+      );
+      await waitFor(() => screen.getByRole("button", { name: "Set DE" }));
+      const before = screen.getByTestId("title").textContent;
+      expect(before).toBe(
+        "Engenheiro de Dados | Big Data | Azure | AWS | Databricks",
+      );
+
+      vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+        input === "/content/de.json"
+          ? Promise.resolve(failure())
+          : setupFetch(input, init),
+      );
+      await act(async () => {
+        await user.click(screen.getByRole("button", { name: "Set DE" }));
+      });
+
+      expect(screen.getByTestId("lang").textContent).toBe("pt");
+      expect(localStorage.getItem("lang")).toBe("pt");
+      expect(document.documentElement.lang).toBe("pt-BR");
+      expect(screen.getByTestId("title").textContent).toBe(before);
+    },
+  );
+});
