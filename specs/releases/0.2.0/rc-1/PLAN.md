@@ -1,6 +1,7 @@
 # PLAN — Release 0.2.0, rc-1
 
-**Status:** Draft
+**Status:** Approved
+**Approved:** 2026-12-06, operator: "Aprovo (Recommended)"
 **Owner:** dd-sw-engineer-sr
 
 ## 1. As-is review

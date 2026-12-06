@@ -1,6 +1,7 @@
 # SPEC — Release: 0.2.0
 
-**Status:** Draft
+**Status:** Approved
+**Approved:** 2026-12-06, operator: "Aprovo (Recommended)"
 **Release ID:** 0.2.0
 **Owner:** dd-product-engineer
 **Opened:** 2026-12-06
