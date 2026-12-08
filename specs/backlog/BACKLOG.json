@@ -2,12 +2,119 @@
   "schema": "backlog-v1",
   "active": [
     {
-      "id": "switch-restores-the-content-exclusion",
-      "title": "At the switch, the deploy syncs exclude content/* again",
-      "opened": "2026-11-10",
+      "id": "index-routes-prerendered-static-head",
+      "title": "The /blog and /projetos index routes get a prerendered static head",
+      "opened": "2026-12-08",
       "status": "idea",
-      "description": "At the switch, the panel's first publish to this site's buckets, both deploy syncs in .github/workflows/deploy.yml (stage and prod) exclude content/* again, so a deploy never overwrites or deletes content the panel published. Carried from AC2.3 of rc-5: Job 6 made media a list, and the old content JSON left in the buckets would break the project pages until the panel publishes.",
-      "provenance": "Operator, 2026-11-07, rc-5 AC2.3: \"Adiar a exclus\u00e3o (Recommended)\" \u2014 the content/* exclusion is carried to the switch (_RELEASE.json note 2026-11-07T23:05:00Z); an operator-ratified in-release deferral."
+      "description": "frontend/scripts/build-blog.mjs prerenders a served head only for each project page and each post; /projetos and /blog are served by the SPA shell, so a reader that runs no script (a crawler, a share preview) sees the site's default title and description there, while the browser shows the index's own through useDocumentSeo. Direction: the build writes each index route's HTML with its title, description and og tags from pt.json (projectsV2.index, siteChrome.blog), uploaded as the extensionless objects the project pages already use. The index title carries no brand suffix; a suffixed title needs its own SEO key in the content.",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 1."
+    },
+    {
+      "id": "iam-header-pin-reach",
+      "title": "The IAM resource pin reaches every Terraform file of the module",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "frontend/src/deployRolePolicy.test.ts pins the module's IAM resources by the resource \"aws_iam_\u2026\" header lines of terraform/modules/portfolio-static-site's top-level .tf files, spaced as terraform fmt writes them: a .tf.json file, a nested module or a header spaced otherwise escapes it, and .github/workflows/terraform.yml runs terraform fmt -check -recursive from the environment root, which never reaches terraform/modules/. Direction: read the module's resources through one parser instead of header text, or have the existing fmt step cover the module; no new CI job.",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 2.",
+      "relates": []
+    },
+    {
+      "id": "src-tests-read-files-from-their-own-location",
+      "title": "The src tests resolve content files from their own location, not the working directory",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "Twelve reads in frontend/src (test-setup.ts and eleven *.test.tsx files) resolve public/content/<locale>.json against process.cwd(), so they hold only when vitest runs from frontend/. Direction: one shared content-path helper resolved from its own file replaces the twelve. The form that works under jsdom is import.meta.dirname (Node >= 20.11; used at frontend/src/components/header/Header.test.tsx:51); fileURLToPath(new URL(..., import.meta.url)) throws there (\"The URL must be of scheme file\").",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 3.",
+      "relates": []
+    },
+    {
+      "id": "s3-object-ownership-control",
+      "title": "The static-site module declares the bucket's object ownership",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "terraform/modules/portfolio-static-site declares no aws_s3_bucket_ownership_controls, so the bucket's object ownership rests on the account's default instead of a declared BucketOwnerEnforced. Neither the deploy role nor the bucket policy grants an object-ACL action, so no ACL is in use. Direction: declare BucketOwnerEnforced in the module and apply it per environment through terraform.yml's guarded plan (no delete or replace).",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 4.",
+      "relates": [
+        "iam-header-pin-reach"
+      ]
+    },
+    {
+      "id": "privacy-or-cookie-notice",
+      "title": "Decide whether the site needs a privacy or cookie notice",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "The operator's open legal question. Every page loads the central panel's beacon (frontend/index.html), which sends page views and one event per click with its position and up to 120 bytes of the button or link text; it sets no cookie and stores nothing on the device, and the panel keeps aggregate counters only, with no IP and no identifier. The site itself keeps only the visitor's language and theme in localStorage. The operator rules whether a notice is owed; if it is, the entry then states its text and where it shows.",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 6.",
+      "relates": []
+    },
+    {
+      "id": "blog-posts-published-through-the-panel",
+      "title": "Blog posts are published through the central panel",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "A post is a Markdown folder under frontend/content/blog/ that the build turns into its page, the index data and the RSS feed (frontend/scripts/build-blog.mjs), so a new or edited post needs a commit and a deploy. Through the panel, the panel publishes the post's page, its index entry and the feed, and the deploy syncs stop writing and deleting those keys; its own release, with its contract to the panel.",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 7.",
+      "relates": []
+    },
+    {
+      "id": "media-binaries-published-through-the-panel",
+      "title": "Media binaries are published through the central panel",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "Images, clips, posters, cv.pdf and post media are repo files the deploy syncs upload, deleting every bucket object outside dist/ but content/* and schema/*; the panel edits only text that points at media already in the bucket. Through the panel: an upload path in the panel, a bucket prefix the deploy syncs exclude, and the content contract's asset checks (frontend/src/lib/contentAssets.test.ts) moved off the repo files; its own release.",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 8.",
+      "relates": [
+        "blog-posts-published-through-the-panel"
+      ]
+    },
+    {
+      "id": "static-heads-follow-panel-edits",
+      "title": "The static head and the prerendered share-preview heads follow panel edits",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "frontend/index.html's static head and the prerendered heads of the project and post pages are written at build time from the repo's seed content (frontend/public/content/pt.json), while production serves the content the central panel publishes. A title or description edited in the panel reaches the browser through useDocumentSeo but not the served head a crawler or share preview reads, until the seed is edited and the site deployed. Direction: a panel publish triggers the head rebuild, or the heads are rendered from the published content; its own release.",
+      "provenance": "Operator approval of SPEC 0.2.0 rc-1, 2026-12-06: \"Aprovo (Recommended)\"; SPEC \u00a74 Closure, backlog entry 9.",
+      "relates": [
+        "index-routes-prerendered-static-head"
+      ]
+    },
+    {
+      "id": "frontend-dependency-advisories",
+      "title": "Clear the frontend dependency advisories",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "npm --prefix frontend audit (read 2026-12-08) reports 7 vulnerabilities in frontend/package-lock.json, 4 moderate, 2 high, 1 critical: cross-spawn 7.0.0-7.1.0 (critical), minimatch 7.4.0-11.0.7 (high, under @sentry/bundler-plugins and @typescript-eslint/typescript-estree), ws 8.0.0-8.22.2 (high), and glob <=14.0.5 (moderate) with rimraf, chrome-launcher and @lhci/cli, which depend on it. npm audit fix covers all but glob, whose offered fix (--force) installs @lhci/cli 0.3.3, a breaking change. The repo's 2 open Dependabot alerts, both development scope on the same lock file: minimatch (high) and glob (medium). Direction: npm audit fix, then an override or a newer @lhci/cli for glob; verify and the CI Lighthouse job stay green.",
+      "provenance": "Main thread intake report of the 0.2.0 rc-1 job reviews, item 270; operator standing order: every finding found is fixed.",
+      "relates": []
+    },
+    {
+      "id": "site-chrome-texts-non-empty",
+      "title": "The content schema refuses an empty siteChrome text",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "frontend/scripts/content-schema.mjs declares every siteChrome text through the one shared Str = z.string() (:96-97, :152), and the published frontend/public/schema/site-content.schema.json carries no minLength, so the header brand, the footer copyright, the RSS title and the nav link texts can be published empty; an empty nav link has no accessible name. No siteChrome text of the three committed locales is empty. Fix direction: non-empty in the one shared Str, then re-export the published schema (npm run schema:export).",
+      "provenance": "Main thread intake report of the 0.2.0 rc-1 job reviews, item 286; operator standing order: every finding found is fixed.",
+      "relates": []
+    },
+    {
+      "id": "beacon-script-integrity-or-csp",
+      "title": "The beacon script is pinned by integrity or a Content-Security-Policy",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "frontend/index.html loads the central panel's beacon from another origin with no integrity attribute, and the site sends no Content-Security-Policy (terraform/modules/portfolio-static-site/cloudfront.tf sets no response-headers policy), so a compromise of the panel's host would run script on every page. Options: SRI with a versioned beacon URL, or a CSP whose script-src names this site and the central panel's host. Security lens, LOW (CWE-829, CWE-353).",
+      "provenance": "Main thread intake report of the 0.2.0 rc-1 job reviews, item 289; operator standing order: every finding found is fixed.",
+      "relates": [
+        "privacy-or-cookie-notice"
+      ]
+    },
+    {
+      "id": "i18n-projects-console-check-can-fail",
+      "title": "The i18n-projects zero-console-error check can fail",
+      "opened": "2026-12-08",
+      "status": "idea",
+      "description": "frontend/tests/e2e/projects-cluster/i18n-projects.spec.ts:83-88 attaches its console listener after the page actions and asserts at once, so its zero-console-error check sees no message and can never fail. Fix direction: attach the listener before the first navigation and assert after the actions, in a test( commit naming the main thread's ruling; with the check live, a load failure of the beacon script on the central panel's host is a console error, so the fix weighs stubbing **/beacon.js.",
+      "provenance": "Main thread intake report of the 0.2.0 rc-1 job reviews, item 290; operator standing order: every finding found is fixed.",
+      "relates": []
     }
   ]
 }

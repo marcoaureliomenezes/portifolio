@@ -15,6 +15,7 @@ export const HttpUrl = z.string().regex(/^https?:\/\/[\w.-]+(:(?:[1-9]\d{0,3}|[1
 export const Email = z.string().regex(/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/);
 // eslint-disable-next-line no-control-regex -- the control range is the point
 export const SiteRelativeUrl = z.string().regex(/^\/(?![\\/\x00-\x20\x7f])/); // same-origin path: no //, /\, whitespace or control after the slash
+export const PROSE = { contentMediaType: "text/plain" } as const; // long prose, declared in the published schema (FR4); inert for validation
 
 // ---------------------------------------------------------------------------
 // Shared sub-schemas
@@ -75,9 +76,9 @@ const ProjectSectionItemSchema = z.object({
 export const ProjectSectionDataSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  body: z.string().optional(),
+  body: z.string().meta(PROSE).optional(),
   media: z.array(MediaSchema).optional(),
-  code: z.string().optional(),
+  code: z.string().meta(PROSE).optional(),
   items: z.array(ProjectSectionItemSchema).optional(),
 });
 

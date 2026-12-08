@@ -31,6 +31,7 @@
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { REDACTION_RULES } from "./redaction-rules.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = process.env.CONTENT_DIR || resolve(__dirname, "../public/content");
@@ -116,47 +117,6 @@ const STACK_I18N_KEYS = new Set(["layer", "tech"]);
 
 /** Mandatory i18n keys inside an arch decision. */
 const DECISION_I18N_KEYS = new Set(["title", "rationale", "spec"]);
-
-// ── Redaction patterns (AC-PC-15) ─────────────────────────────────────────
-//
-// Patterns are intentionally generic — they catch any value matching the
-// shape rather than specific known identifiers. This makes the lint future-proof.
-//
-// Critical design constraint: patterns only match single no-whitespace tokens
-// to avoid false positives on normal hyphenated prose (e.g. "spec-driven").
-
-const REDACTION_RULES = [
-  {
-    name: "S3 bucket name",
-    // S3 buckets are single lowercase tokens (no spaces), 3-63 chars, letters+digits+hyphens.
-    // Heuristic: a standalone token ≥ 12 chars with hyphens that ends with a common
-    // environment/purpose suffix (bucket, prod, stage, dev, static, assets, data, backup, logs).
-    // The \S* ensures no whitespace — a bucket name is always one word.
-    // We require at least 2 hyphen-separated segments before the suffix.
-    pattern: /\b[a-z0-9][a-z0-9-]{5,50}(?:bucket|prod|stage|static|assets|backup|logs)\b(?!\w)/,
-    description: "Possible S3 bucket name token (multi-segment, ends with environment/purpose suffix)",
-  },
-  {
-    name: "CloudFront distribution ID",
-    // CloudFront distribution IDs: capital E followed by exactly 13-14 uppercase alphanumeric chars
-    pattern: /\bE[A-Z0-9]{13,14}\b/,
-    description: "CloudFront distribution ID (E + 13-14 uppercase alphanumeric)",
-  },
-  {
-    name: "Route53 hosted zone ID",
-    // Route53 zone IDs: capital Z followed by 13-30 uppercase alphanumeric chars
-    pattern: /\bZ[A-Z0-9]{13,30}\b/,
-    description: "Route53 hosted zone ID (Z + 13-30 uppercase alphanumeric)",
-  },
-  {
-    name: "AWS account ID",
-    // 12-digit number isolated by word boundaries, not preceded by + - . / (phone/version),
-    // not followed by . / (version/IP).
-    // Short surrounding context exclusions prevent matching dates embedded in longer text.
-    pattern: /(?<![+\-./\d])\b\d{12}\b(?![./\d])/,
-    description: "Isolated 12-digit number (possible AWS account ID)",
-  },
-];
 
 // ── Parity checker ────────────────────────────────────────────────────────
 

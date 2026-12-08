@@ -2,7 +2,7 @@
 slug: content-contract
 title: Content contract
 tldr: projects.ts is the one project schema, one regex per URL or email field, site-content.schema.json its 2020-12 export; verify checks locales and assets.
-summary: The site's content JSON has one machine contract built on the one project schema that declares every top-level key; verify's unit tests parse the three locale files against it with nothing stripped, keep the published JSON Schema equal to a fresh export and mappable by the panel's Studio, and hold every rule on the files under public/assets.
+summary: The site's content JSON has one machine contract built on the one project schema that declares every top-level key; verify's unit tests parse the three locale files against it with nothing stripped, keep the published JSON Schema equal to a fresh export, mappable by the panel's Studio and marking its prose fields, keep AWS identifier shapes out of content and the tracked tree through one rules module, and hold every rule on the files under public/assets.
 tags:
   - content
   - schema
@@ -15,6 +15,8 @@ sources:
   - frontend/scripts/content-schema.mjs
   - frontend/scripts/export-content-schema.mjs
   - frontend/scripts/check-i18n-parity.mjs
+  - frontend/scripts/redaction-rules.mjs
+  - frontend/src/lib/awsLiterals.test.ts
   - frontend/public/schema/**
   - frontend/src/lib/contentSchemaExport.test.ts
   - frontend/src/lib/contentAssets.test.ts
@@ -71,6 +73,14 @@ asset they point to. A break fails `verify`.
   `additionalProperties: false`, or breaks the Studio mapping the panel builds its fields from:
   every property name matches `^[A-Za-z_][A-Za-z0-9_]*$`, no `anyOf` remains, and every `oneOf`
   sits directly under `items` with a `const` on each branch.
+- Seven prose paths carry `contentMediaType: "text/plain"` in the published schema:
+  `resume.short`, `resume.full`, `experiences[].roles[].highlightProject.body`,
+  `experiences[].roles[].responsibilities[]`, `certifications[].description`,
+  `projectsV2.list[].sections[].body` and `projectsV2.list[].sections[].code`; the two section
+  paths repeat under the three project kinds that carry sections, so 11 nodes carry it. The
+  keyword is inert for validation and tells the panel's editor which texts are prose; `PROSE` in
+  `projects.ts` is its one source, and a unit test names the 7 paths, the 11 nodes and the value,
+  and finds no `x-` keyword in the schema.
 - A unit test parses `pt.json`, `en.json` and `de.json` against the full contract inside
   `test:run` and requires the parsed value to equal the file, so `verify` fails on a malformed
   locale file and on a key, at any depth, that the contract does not declare.
@@ -79,7 +89,16 @@ asset they point to. A break fails `verify`.
   label and the blog pages' strings included) and every home label (`earlierLabel`, `detailsOpen`, `detailsClose`, `storyOpen`,
   `storyClose`, `impactLabel`, `seeAllProjects`), non-blank; `CONTENT_DIR` points it at another
   folder, and unit tests run it on a copy missing one key and on a copy whose media list entry
-  lacks an optional key the other locales carry.
+  lacks an optional key the other locales carry. It also fails on any string of a locale that
+  matches a redaction rule's contextual `pattern`.
+- `scripts/redaction-rules.mjs` is the one home of the AWS identifier shapes: account id,
+  CloudFront distribution id, Route53 hosted-zone id, and two S3 bucket-name shapes (a token
+  ending with an environment or purpose suffix, and `stage` or `prod` followed by two tokens).
+  Each rule holds a bare `shape` and a `pattern`, the shape between the rule's bounds. The parity
+  check applies the patterns to the content, and the projects a11y spec applies the bare shapes
+  to rendered pages ([[e2e-suite]]). `src/lib/awsLiterals.test.ts` holds each shape matching a
+  synthetic id alone and next to `-`, `_`, `/`, `.` or a digit, and missing ordinary prose; it also applies the account-id pattern to every tracked text file
+  ([[deploy-infrastructure]]).
 - A unit test holds the resume data of each locale: the `main` and `minor` experiences by
   company, certifications newest first by `priority` with no level in a name, skill rows in id
   order, the home keys present and no unread label key at any depth.

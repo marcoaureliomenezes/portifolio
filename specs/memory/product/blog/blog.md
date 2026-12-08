@@ -71,6 +71,9 @@ pages get their own served heads from the same build.
   post in an `<article lang>` inside `#root`, replaced when the app mounts. Each project page's
   head carries the title and description of its `project.seo` in `pt.json`, the default share
   image and pt as its language; `useDocumentSeo` still sets the same fields in the browser.
+  Every built page keeps the root document's scripts, the central panel's beacon tag after the
+  module script included ([[site-chrome]]); a unit test holds that tag exactly once, after the
+  module script, in the template and in each built project and post page.
 - The root `index.html` names the default share image, `public/assets/share-<hash>.png`
   (1200×630, dark with one amber accent, the owner's name and title), as `og:image` and
   `twitter:image`, and links `/blog/rss.xml` as its RSS alternate.

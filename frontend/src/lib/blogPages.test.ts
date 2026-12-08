@@ -30,6 +30,13 @@ const projects: { slug: string; seo: { title: string; description: string } }[] 
 const template = readFileSync(rootHtml, "utf8");
 const defaultImage = meta(template, "property", "og:image");
 
+const beacon = '<script defer src="https://admin.marco-menezes.com/beacon.js" data-site="portifolio"></script>';
+/** The beacon tag is held exactly once, after the app's module script. */
+function expectBeacon(html: string) {
+  expect(html.split(beacon).length - 1).toBe(1);
+  expect(html.indexOf(beacon)).toBeGreaterThan(html.indexOf('<script type="module"'));
+}
+
 describe("post pages over the fixtures", () => {
   let dist = "";
   beforeAll(() => {
@@ -64,6 +71,10 @@ describe("post pages over the fixtures", () => {
     const body = read(dist, "blog/proving-post/body.html");
     expect(h).toContain(`<div id="root"><article lang="pt">${body}</article></div>`);
     expect(h).toContain('<script type="module" src="/src/main.tsx"></script>');
+  });
+
+  it.each(["proving-post", "second-post"])("%s page holds the beacon once, after the module script", (slug) => {
+    expectBeacon(read(dist, `blog/${slug}/index.html`));
   });
 
   it("a template missing a tag to replace fails the build naming it", () => {
@@ -101,9 +112,17 @@ describe("project pages from the committed pt.json", () => {
     expect(h).toContain('<html lang="pt-BR">');
     expect(h.slice(h.indexOf("<body"))).toBe(template.slice(template.indexOf("<body")));
   });
+
+  it.each(projects.map((p) => p.slug))("%s page holds the beacon once, after the module script", (slug) => {
+    expectBeacon(read(dist, `projetos/${slug}/index.html`));
+  });
 });
 
 describe("the root head", () => {
+  it("the template holds the beacon once, after the module script", () => {
+    expectBeacon(template);
+  });
+
   it("holds one absolute og:image equal to its twitter:image, and one rss alternate", async () => {
     const { SITE } = await import(pathToFileURL(join(frontend, "scripts/build-blog.mjs")).href);
     expect(template.match(/property="og:image"/g)).toHaveLength(1);

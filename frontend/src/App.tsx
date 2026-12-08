@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ProjectsLayoutShell } from "@/components/projects/ProjectsLayoutShell";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { Portfolio } from "@/components/portfolio/Portfolio";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 // Lazy chunks — keep home (LCP route) eager; defer everything else.
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -40,6 +41,7 @@ const BlogPostPage = lazy(() =>
 
 const App = () => {
   return (
+  <ErrorBoundary>
   <LanguageProvider>
     <TooltipProvider>
       <BrowserRouter>
@@ -65,6 +67,7 @@ const App = () => {
       </BrowserRouter>
     </TooltipProvider>
   </LanguageProvider>
+  </ErrorBoundary>
   );
 };
 

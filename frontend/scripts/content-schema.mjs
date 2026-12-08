@@ -8,7 +8,7 @@
  */
 
 import { z } from "zod";
-import { Email, HttpUrl, ProjectsContentSchema, SiteRelativeUrl } from "../src/lib/schemas/projects.ts";
+import { Email, HttpUrl, PROSE, ProjectsContentSchema, SiteRelativeUrl } from "../src/lib/schemas/projects.ts";
 
 // ── shared ──────────────────────────────────────────────────────────────────
 
@@ -29,7 +29,7 @@ const CertLink = z.string().regex(new RegExp(`${z.toJSONSchema(HttpUrl).pattern}
 
 const HighlightProjectSchema = z.object({
   title: z.string().min(1),
-  body: z.string().min(1),
+  body: z.string().min(1).meta(PROSE),
   impact: z.array(z.string()).optional(),
   links: z.array(z.object({ label: z.string(), url: HttpUrl })).optional(),
 });
@@ -38,7 +38,7 @@ export const RoleSchema = z.object({
   id: Id,
   title: z.string().min(1),
   period: z.string().min(1),
-  responsibilities: z.array(z.string()).optional(),
+  responsibilities: z.array(z.string().meta(PROSE)).optional(),
   technologies: z.string().optional(),
   skills: z.array(z.string()).optional(),
   highlightProject: HighlightProjectSchema.optional(),
@@ -66,7 +66,7 @@ export const CertificationSchema = z.object({
   level: z.string().min(1),
   icon: z.string(),
   link: CertLink,
-  description: z.string(),
+  description: z.string().meta(PROSE),
   priority: z.number(),
 });
 
@@ -100,7 +100,7 @@ export const ContentDataSchema = z.object({
   schema_version: z.literal("1"),
   published_at: z.string().min(1),
   profile: ProfileSchema,
-  resume: z.object({ short: z.string().min(1), full: z.string().min(1) }),
+  resume: z.object({ short: z.string().min(1).meta(PROSE), full: z.string().min(1).meta(PROSE) }),
   header: z.object({
     title: z.string().min(1),
     location: z.string().min(1),

@@ -39,12 +39,6 @@ The product vision is not documented yet. Describe the project's core purpose he
 |------|-------|------|
 | `deploy-infrastructure` | Deploy infrastructure | One Terraform module serves the site from private S3 via CloudFront per env; Actions deploys over OIDC, hashed assets immutable, the rest no-cache. |
 
-### legacy
-
-| slug | title | tldr |
-|------|-------|------|
-| `legacy-specs` | Legacy specs | specs-bkp/ is the pre-canon specs tree kept by specs init; it is reading material only, unread by the site and its gates. |
-
 ### media
 
 | slug | title | tldr |

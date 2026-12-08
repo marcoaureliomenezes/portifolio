@@ -11,12 +11,12 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export const Header = () => {
   const { content, language, setLanguage } = useContent();
-  const { nav } = content.siteChrome;
+  const { nav, footer } = content.siteChrome;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-30 h-[var(--header-h)] bg-header-bg text-header-text shadow-lg">
       <div className="container mx-auto flex h-full flex-wrap items-center justify-between px-5 md:px-8">
-        <span className="text-item">Marco Menezes</span>
+        <span className="text-item">{footer.owner}</span>
         <div className="flex items-center gap-2 md:order-last">
           <ThemeToggle />
           <LanguageSelector language={language} onLanguageChange={setLanguage} compact />
