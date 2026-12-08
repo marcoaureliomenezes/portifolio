@@ -217,6 +217,7 @@ export function LanguageProvider({
   const [content, setContent] = useState<ContentData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const latest = useRef(0);
 
   useEffect(() => {
     resolveLocale(initial.current)
@@ -230,22 +231,24 @@ export function LanguageProvider({
   }, [language]);
 
   function setLanguage(lang: SupportedLanguages): void {
+    const id = ++latest.current;
     setIsLoading(true);
     resolveLocale(lang)
-      .then((resolved) => {
-        persistLanguage(lang);
-        setLanguageState(lang);
-        setContent(resolved);
-      })
-      .catch(() => undefined)
-      .finally(() => setIsLoading(false));
+      .then(
+        (resolved) => {
+          if (id !== latest.current) return;
+          persistLanguage(lang);
+          setLanguageState(lang);
+          setContent(resolved);
+        },
+        () => undefined,
+      )
+      .finally(() => id === latest.current && setIsLoading(false));
   }
 
   // Option (b): block render until content is loaded; a failed first load shows the error.
   if (failed) return <ErrorState />;
-  if (content === null) {
-    return null;
-  }
+  if (content === null) return null;
 
   return (
     <LanguageContext.Provider
