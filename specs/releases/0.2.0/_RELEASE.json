@@ -31,6 +31,28 @@
       "candidate": "rc-1",
       "milestone": "implemented",
       "text": "Candidate implemented; phase CLOSURE."
+    },
+    {
+      "ts": "2026-12-08T14:28:04Z",
+      "agent": "dd-product-engineer",
+      "kind": "summary",
+      "text": "delivered: rc-1, seven jobs APPROVED and merged: FR1 the central panel's beacon tag on the shell and every built page; FR2 both deploy syncs exclude content/*, pinned by the workflow pin test; FR3 load-then-commit locale switch, last switch wins, one plain English alert on a failed first load or a render error (root ErrorBoundary); FR4 contentMediaType text/plain on 7 prose paths (11 nodes); FR5 header brand from siteChrome.footer.owner; FR6 no AWS literal in the tree (shared redaction-rules module, PC-E2E-31 on its shapes, tracked-files account-id pin, bootstrap-oidc.sh cleaned, specs-bkp/ deleted); FR7 ci.yml and ci-weekly.yml declare contents: read; reconcile: 13 backlog entries added, memory atoms deploy-infrastructure, content-contract, site-chrome, e2e-suite and blog updated, legacy-specs deleted, ARCHITECTURE Structure rewritten for panel-published content; carried: AC1.3 and AC2.2, the main thread's live checks after the promote's prod deploy (PLAN 2.5); backlog exits: switch-restores-the-content-exclusion delivered in 0.2.0; intake-225-stale-memory-lines rejected (already done by 7ae62dd)"
+    },
+    {
+      "ts": "2026-12-08T14:28:15Z",
+      "agent": "release.py memory",
+      "kind": "memory",
+      "text": "Memory reconciled over 63b53bd8f9206c6a0de15a202923e35d1f4b672a..ba2b7fcf9baa: 0 reviewed, 5 changed.",
+      "since": "63b53bd8f9206c6a0de15a202923e35d1f4b672a",
+      "until": "ba2b7fcf9baa2ef2fead0c15864768ce691f8beb",
+      "reviewed": [],
+      "changed": [
+        "blog",
+        "content-contract",
+        "deploy-infrastructure",
+        "e2e-suite",
+        "site-chrome"
+      ]
     }
   ]
 }
