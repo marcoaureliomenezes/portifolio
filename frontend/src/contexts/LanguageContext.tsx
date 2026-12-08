@@ -1,4 +1,5 @@
-import React, { createContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useState, useEffect, useRef } from "react";
+import { ErrorState } from "@/components/ErrorState";
 import type { SupportedLanguages, ContentData } from "@/types/content";
 
 /**
@@ -210,28 +211,18 @@ export function LanguageProvider({
   children,
   initialLanguage,
 }: LanguageProviderProps) {
-  const [language, setLanguageState] = useState<SupportedLanguages>(
-    () => initialLanguage ?? resolveInitialLanguage(),
-  );
+  const initial = useRef(initialLanguage ?? resolveInitialLanguage());
+  const [language, setLanguageState] = useState(() => initial.current);
   // null means "not yet loaded" (initial state). After first load, always ContentData.
   const [content, setContent] = useState<ContentData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
-  // Stable callback so useEffect dep array doesn't need to list setLanguage* directly.
-  const loadLocale = useCallback(async (lang: SupportedLanguages) => {
-    setIsLoading(true);
-    try {
-      const resolved = await resolveLocale(lang);
-      setContent(resolved);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  // Load on mount and whenever language changes.
   useEffect(() => {
-    void loadLocale(language);
-  }, [language, loadLocale]);
+    resolveLocale(initial.current)
+      .then(setContent, () => setFailed(true))
+      .finally(() => setIsLoading(false));
+  }, []);
 
   // <html lang> follows the active locale; "pt-BR" is the tag index.html declares.
   useEffect(() => {
@@ -239,13 +230,19 @@ export function LanguageProvider({
   }, [language]);
 
   function setLanguage(lang: SupportedLanguages): void {
-    persistLanguage(lang);
-    setLanguageState(lang);
+    setIsLoading(true);
+    resolveLocale(lang)
+      .then((resolved) => {
+        persistLanguage(lang);
+        setLanguageState(lang);
+        setContent(resolved);
+      })
+      .catch(() => undefined)
+      .finally(() => setIsLoading(false));
   }
 
-  // Option (b): block render until initial content is loaded.
-  // This means all useContent() consumers receive a fully-populated ContentData;
-  // no per-component skeleton guards needed.
+  // Option (b): block render until content is loaded; a failed first load shows the error.
+  if (failed) return <ErrorState />;
   if (content === null) {
     return null;
   }
