@@ -2,7 +2,7 @@
 slug: site-chrome
 title: Shared site chrome
 tldr: One header and one footer on every route, one 960 px column with 680 px prose, one type scale, localized chrome strings and <html lang>.
-summary: A layout route renders the one header, the one main landmark in the site's 960 px column and the one footer for every page; the project routes add a breadcrumb and back link; chrome text, theme first paint and the document language follow the visitor's locale and stored theme.
+summary: A layout route renders the one header, the one main landmark in the site's 960 px column and the one footer for every page; the project routes add a breadcrumb and back link; chrome text, the header brand, theme first paint and the document language follow the visitor's locale and stored theme; a failed content load or a render error shows one plain alert, and every page loads the central panel's beacon.
 tags:
   - site
   - layout
@@ -10,6 +10,10 @@ tags:
   - design-tokens
 sources:
   - frontend/src/App.tsx
+  - frontend/src/components/ErrorBoundary.tsx
+  - frontend/src/components/ErrorBoundary.test.tsx
+  - frontend/src/components/ErrorState.tsx
+  - frontend/src/contexts/LanguageContext.test.tsx
   - frontend/src/components/Header.tsx
   - frontend/src/components/header/*
   - frontend/src/components/layout/*
@@ -52,7 +56,8 @@ contact links, all in the visitor's language.
   (`mailto:` `profile.email`), LinkedIn and GitHub (`profile.linkedinUrl`, `profile.githubUrl`,
   new tab). Its landmark label and link texts come from `siteChrome.footer`; no production
   module under `src/` holds an email or URL literal.
-- Header: Resume (`/`) and Projects (`/projetos`) as `NavLink`s, then Blog (`/blog`) exactly
+- Header: the brand is the active content's `siteChrome.footer.owner`, the owner the footer and
+  the RSS title also read; then Resume (`/`) and Projects (`/projetos`) as `NavLink`s, then Blog (`/blog`) exactly
   when the build-time constant `__BLOG_PUBLISHED__` is true: `vite.config.ts` sets it on a
   production build from the post reader's published list ([[blog]]), so the dev server and a
   build with no published post show two links. The current link carries `aria-current="page"`
@@ -65,10 +70,21 @@ contact links, all in the visitor's language.
   pages' strings and the footer. `siteChrome` is required, so no reader guards it. The games empty state, whose link is
   `profile.githubUrl`, and the 404 text come from the same content file.
 - `<html lang>` follows the active locale: `pt-BR` for pt, `en` and `de` otherwise.
+- `LanguageProvider` loads the first locale's content on mount and renders nothing until it
+  arrives. A language switch loads the new locale first and only on success sets the language,
+  the content, `<html lang>` and the stored language together: a failed switch changes nothing,
+  and when switches overlap the last one requested wins. A failed first load (a non-OK status,
+  or a body that is not JSON, as the CDN's HTML fallback for a missing file is) and a render
+  error, caught by the one `ErrorBoundary` at the root of `App`, show one plain English alert
+  (`role="alert"`, `lang="en"`) instead of a blank page; no rejection goes unhandled.
 - The site keeps only the visitor's own choices: the language under `lang`
   (`LanguageContext.tsx`) and the theme under `theme` (`useTheme.ts`), both in `localStorage`.
-  It sets no cookie, writes no identifier and sends no analytics event; its only requests are
-  for its own files.
+  It sets no cookie and writes no identifier.
+- Every page, the built project and post pages included ([[blog]]), loads the central panel's
+  `beacon.js` from one deferred tag at the end of `<body>`, after the app's entry script, so the
+  app never waits on the panel's host. The beacon sends page views and one event per click with
+  its position and up to 120 bytes of the button or link text; it sets no cookie, stores nothing
+  on the device and sends nothing on `localhost`, `*.localhost`, `127.0.0.1` or `[::1]`.
 - First paint is dark unless the stored theme is `light`; the inline script in `index.html` and
   `useTheme` decide the same way, whatever the OS colour scheme.
 - Type scale, the only font sizes the header and project parts use: `text-label` 12 px and

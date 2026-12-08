@@ -11,6 +11,8 @@ sources:
   - frontend/tests/e2e/fixtures/routes.ts
   - frontend/tests/e2e/fixtures/language.ts
   - .github/workflows/ci.yml
+  - .github/workflows/ci-weekly.yml
+  - frontend/tests/e2e/projects-cluster/a11y-projects.spec.ts
 ---
 
 ## What it does
@@ -23,7 +25,7 @@ Real-browser checks that the site loads and its main paths work, before a merge 
   post-strict-flip smoke, project tabs, CV download routing, layout and responsive. Without it,
   every `*.spec.ts` under `tests/e2e` runs.
 - `ci.yml` runs the smoke set on each PR to `develop` or `main`; `ci-weekly.yml` runs the full suite on a Sunday
-  schedule.
+  schedule. Both run with the token scope `contents: read`.
 - In CI, the weekly run included: Chromium only, which both workflows install by
   `npx playwright install chromium` without the system packages, one retry, four workers,
   `npm run preview` on port 8080 serving the built `dist/`.
@@ -36,6 +38,9 @@ Real-browser checks that the site loads and its main paths work, before a merge 
   header's language combobox, picks the option, and returns once the header's first nav link
   shows the chosen locale's `siteChrome.nav.resume`, read from that locale's content file, so
   the new locale's content has loaded. Every spec that switches the language calls it.
+- PC-E2E-31, in the full run, applies every redaction rule's bare shape ([[content-contract]]) to
+  the rendered HTML of the projects index and three project pages, with no boundary, and fails
+  naming the rule and the route, never the match.
 - Title asserts compare against literal titles copied from the content: the deep-link spec and
   the library and meta project-detail specs (each page's pt title), the i18n-projects spec (a
   library page's en title after the switch) and the layout-shell spec (the projects index's pt
