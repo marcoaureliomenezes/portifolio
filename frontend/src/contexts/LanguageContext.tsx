@@ -166,6 +166,11 @@ export function resolveInitialLanguage(): SupportedLanguages {
   return detectFromNavigator();
 }
 
+/** The `<html lang>` tag of a language: "pt" is written as "pt-BR". */
+export function htmlLangTag(lang: SupportedLanguages): string {
+  return lang === "pt" ? "pt-BR" : lang;
+}
+
 /**
  * Persist language choice to localStorage. No-op if storage is unavailable.
  */
@@ -227,7 +232,7 @@ export function LanguageProvider({
 
   // <html lang> follows the active locale; "pt-BR" is the tag index.html declares.
   useEffect(() => {
-    document.documentElement.lang = language === "pt" ? "pt-BR" : language;
+    document.documentElement.lang = htmlLangTag(language);
   }, [language]);
 
   function setLanguage(lang: SupportedLanguages): void {
