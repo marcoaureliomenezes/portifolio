@@ -47,11 +47,13 @@
       "properties": {
         "short": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "contentMediaType": "text/plain"
         },
         "full": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "contentMediaType": "text/plain"
         }
       },
       "required": [
@@ -135,7 +137,8 @@
                 "responsibilities": {
                   "type": "array",
                   "items": {
-                    "type": "string"
+                    "type": "string",
+                    "contentMediaType": "text/plain"
                   }
                 },
                 "technologies": {
@@ -156,7 +159,8 @@
                     },
                     "body": {
                       "type": "string",
-                      "minLength": 1
+                      "minLength": 1,
+                      "contentMediaType": "text/plain"
                     },
                     "impact": {
                       "type": "array",
@@ -250,7 +254,8 @@
             "pattern": "^https?:\\/\\/[\\w.-]+(:(?:[1-9]\\d{0,3}|[1-5]\\d{4}|6[0-4]\\d{3}|65[0-4]\\d\\d|655[0-2]\\d|6553[0-5]))?([/?#]\\S*)?$|^#$"
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "contentMediaType": "text/plain"
           },
           "priority": {
             "type": "number"
@@ -596,7 +601,8 @@
                           "minLength": 1
                         },
                         "body": {
-                          "type": "string"
+                          "type": "string",
+                          "contentMediaType": "text/plain"
                         },
                         "media": {
                           "type": "array",
@@ -718,7 +724,8 @@
                           }
                         },
                         "code": {
-                          "type": "string"
+                          "type": "string",
+                          "contentMediaType": "text/plain"
                         },
                         "items": {
                           "type": "array",
@@ -987,7 +994,8 @@
                           "minLength": 1
                         },
                         "body": {
-                          "type": "string"
+                          "type": "string",
+                          "contentMediaType": "text/plain"
                         },
                         "media": {
                           "type": "array",
@@ -1109,7 +1117,8 @@
                           }
                         },
                         "code": {
-                          "type": "string"
+                          "type": "string",
+                          "contentMediaType": "text/plain"
                         },
                         "items": {
                           "type": "array",
@@ -1706,7 +1715,8 @@
                           "minLength": 1
                         },
                         "body": {
-                          "type": "string"
+                          "type": "string",
+                          "contentMediaType": "text/plain"
                         },
                         "media": {
                           "type": "array",
@@ -1828,7 +1838,8 @@
                           }
                         },
                         "code": {
-                          "type": "string"
+                          "type": "string",
+                          "contentMediaType": "text/plain"
                         },
                         "items": {
                           "type": "array",

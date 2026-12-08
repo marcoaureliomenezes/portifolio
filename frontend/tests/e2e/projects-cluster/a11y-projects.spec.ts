@@ -17,14 +17,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { ROUTES } from '../fixtures/routes';
-
-// AWS-sensitive strings that must never appear in page text (AC-PC-15)
-const FORBIDDEN_STRINGS = [
-  'E25KHOW8T4PLO3',
-  'Z08547081HT88IACPHZET',
-  'stage-portifolio-marco',
-  '016098071081', // AWS account ID as isolated digits
-] as const;
+import { REDACTION_RULES } from '../../../scripts/redaction-rules.mjs';
 
 test.describe('Accessibility — Projects cluster routes', () => {
   test('PC-E2E-27: /projetos — axe zero violations and keyboard tab navigation', async ({ page }) => {
@@ -151,11 +144,8 @@ test.describe('Accessibility — Projects cluster routes', () => {
       await page.waitForLoadState('networkidle');
 
       const bodyHtml = await page.content();
-      for (const forbidden of FORBIDDEN_STRINGS) {
-        expect(
-          bodyHtml,
-          `Found sensitive string "${forbidden}" in page content at ${route}`,
-        ).not.toContain(forbidden);
+      for (const rule of REDACTION_RULES) {
+        expect(rule.shape.test(bodyHtml), `${rule.name} matched at ${route}`).toBe(false);
       }
     }
   });

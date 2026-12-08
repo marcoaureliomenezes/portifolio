@@ -2,7 +2,7 @@
 slug: deploy-infrastructure
 title: Deploy infrastructure
 tldr: One Terraform module serves the site from private S3 via CloudFront per env; Actions deploys over OIDC, hashed assets immutable, the rest no-cache.
-summary: terraform/modules/portfolio-static-site is the one topology, called by envs/stage and envs/prod, and names each env's bucket and distribution in SSM for the panel; the terraform workflow is a manual apply per env on the panel's infra role; the deploy workflow uploads the published schema, syncs dist/ under one cache rule, uploads each prerendered route as an extensionless HTML object and invalidates CloudFront; a one-time script creates only the OIDC provider.
+summary: terraform/modules/portfolio-static-site is the one topology, called by envs/stage and envs/prod, and names each env's bucket and distribution in SSM for the panel; the terraform workflow is a manual apply per env on the panel's infra role; the deploy workflow uploads the published schema, syncs dist/ under one cache rule while leaving content/ to the central panel, uploads each prerendered route as an extensionless HTML object and invalidates CloudFront; a one-time script run by hand creates only the OIDC provider.
 tags:
   - infrastructure
   - deploy
@@ -38,7 +38,9 @@ project page or a post is served from its own HTML, so a crawler reads its own h
   Terraform state. The bucket policy lets CloudFront get objects and the deploy role list, put,
   get and delete them; neither the role nor the bucket policy grants an object-ACL action. The deploy role carries the permissions boundary the panel's bootstrap owns,
   the policy named `portifolio-roles-boundary`, its ARN built from the `aws_partition` and
-  `aws_caller_identity` data sources, so no account id is written in the repo.
+  `aws_caller_identity` data sources. No tracked file holds an account id: a unit test applies
+  the account-id redaction rule ([[content-contract]]) to every text file git tracks, lock files
+  aside, and allows only the parity check's synthetic self-test value.
 - `src/deployRolePolicy.test.ts` compares three blocks, each as one literal: the deploy role and
   the deploy policy in `iam.tf` and the bucket policy in `s3_policies.tf`. Any change inside one
   of them (the boundary line, the trust, an action, a statement, a resource, a format-only edit)
@@ -70,10 +72,12 @@ project page or a post is served from its own HTML, so a crawler reads its own h
   - uploads the published schema ([[content-contract]]) by `aws s3 cp` to the key
     `schema/site-content.schema.json`, `application/json`, `no-cache`;
   - syncs `dist/assets/**` with `public, max-age=31536000, immutable`, and every other file but
-    `schema/*` (root and per-route HTML, the locale content under `content/`, `blog/rss.xml`, the
-    blog index data, post media, `cv.pdf`) with `no-cache`, both with `--delete`, so a bucket
-    object with no file in `dist/` outside `schema/*` is deleted; the hash-named file rule makes
-    the immutable cache safe ([[content-contract]]);
+    `schema/*` and `content/*` (root and per-route HTML, `blog/rss.xml`, the blog index data,
+    post media, `cv.pdf`) with `no-cache`, both with `--delete`, so a bucket object with no file
+    in `dist/` outside `schema/*` and `content/*` is deleted; the hash-named file rule makes the
+    immutable cache safe ([[content-contract]]). A deploy neither uploads nor deletes the bucket's
+    `content/` objects: the central panel publishes the locale content there, so a new or emptied
+    bucket serves no content until the panel's first publish;
   - uploads each `dist/projetos/<slug>/index.html` and `dist/blog/<slug>/index.html` as the
     extensionless object `projetos/<slug>` or `blog/<slug>`, `text/html; charset=utf-8`,
     `no-cache`, so CloudFront answers `/projetos/<slug>` with that page's own HTML;
@@ -82,13 +86,17 @@ project page or a post is served from its own HTML, so a crawler reads its own h
   `env:`. `src/workflowScripts.test.ts` lists every `*.yml` and `*.yaml` file under
   `.github/workflows/`, parses each with `yaml` (a declared devDependency) and reads every
   string-valued `run` key at any depth, whatever its YAML form, as a script; a `defaults: run:`
-  mapping is not one. A file that does not parse, or that yields no script, fails it.
+  mapping is not one. A file that does not parse, or that yields no script, fails it. Through the
+  same parsed reader it pins least privilege, every workflow declaring a top-level `permissions`
+  key and `ci.yml` and `ci-weekly.yml` exactly `contents: read`, and the content exclusion:
+  `deploy.yml` holds exactly two `aws s3 sync` scripts that run with `--delete` and are not
+  narrowed by `--exclude "*"`, each excluding `content/*`.
 - While a deploy runs, and on a trailing-slash path, a route falls back to the SPA shell, which
   renders the same page in the browser. A removed post's object is deleted by the sync and not
   uploaded again.
-- `scripts/bootstrap-oidc.sh` runs once, in AWS CloudShell or locally only with
-  `INFRA_SPECIALIST_MODE=1`: it creates the account's GitHub OIDC provider when absent and no IAM
-  role.
+- `scripts/bootstrap-oidc.sh` is the by-hand bootstrap, run once in AWS CloudShell or locally
+  only with `INFRA_SPECIALIST_MODE=1`: it reads the account from the caller's identity at run
+  time and creates the account's GitHub OIDC provider when absent, and no IAM role.
 - `make build` runs `scripts/build_frontend.sh`: `npm install` when `node_modules` is absent,
   `npm run build`, and a failure when `dist/index.html` is missing; `make clean` removes
   `frontend/dist`. `scripts/setup-deployment.sh` checks a local `npm run build` produces

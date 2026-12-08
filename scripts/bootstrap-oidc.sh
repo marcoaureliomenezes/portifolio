@@ -2,10 +2,10 @@
 # ==============================================================================
 # bootstrap-oidc.sh — Bootstrap do OIDC provider do GitHub na conta AWS
 #
-# Dois fluxos autorizados (foundation/SPEC.md §10, infra-retomada/SPEC.md §5):
+# Dois fluxos autorizados:
 #
 # FLUXO A — AWS CloudShell (preferido, nenhuma credencial sai do ambiente AWS):
-#   1. Abra o AWS CloudShell no console AWS (conta 016098071081).
+#   1. Abra o AWS CloudShell no console AWS (conta AWS).
 #   2. git clone https://github.com/marcoaureliomenezes/portifolio.git
 #      cd portifolio && bash scripts/bootstrap-oidc.sh
 #   3. Encerre a sessao CloudShell.
@@ -13,7 +13,7 @@
 # FLUXO B — Maquina local (papel Infra Specialist autorizado):
 #   Requer credenciais AWS com privilegio IAM e a flag explícita:
 #     INFRA_SPECIALIST_MODE=1 bash scripts/bootstrap-oidc.sh
-#   Cumpra o checklist de foundation/SPEC.md §10.b e §10.c antes de usar.
+#   Cumpra o checklist da guarda de ambiente abaixo antes de usar.
 #   Desenvolvedores (papel Developer) NAO devem usar este fluxo.
 #
 # O que este script cria (idempotente — pula se ja existir):
@@ -34,7 +34,7 @@ set -euo pipefail
 # Fluxo B — Maquina local autorizada (Infra Specialist):
 #   Requer INFRA_SPECIALIST_MODE=1 explicitamente.
 #   Credenciais IAM devem estar configuradas localmente com privilegio suficiente.
-#   Checklist obrigatorio antes de usar (foundation/SPEC.md §10.c):
+#   Checklist obrigatorio antes de usar:
 #     1. Confirmar que e o papel Infra Specialist (nao Developer) que esta atuando.
 #     2. Verificar que as credenciais sao temporarias ou de uso restrito ao bootstrap.
 #     3. Encerrar a sessao local apos conclusao; nenhuma credencial AWS permanece ativa.
@@ -42,27 +42,25 @@ set -euo pipefail
 #
 # Qualquer outro contexto (sem AWS_EXECUTION_ENV e sem INFRA_SPECIALIST_MODE=1)
 # indica papel Developer — aborta com mensagem clara.
-# Ref: foundation/SPEC.md §10.a (Developer) e §10.b (Infra Specialist).
 # ------------------------------------------------------------------------------
 if [[ -n "${AWS_EXECUTION_ENV:-}" ]]; then
   : # Fluxo A — CloudShell. Continua sem aviso.
 elif [[ "${INFRA_SPECIALIST_MODE:-}" == "1" ]]; then
   echo "INFO: Running outside CloudShell as Infra Specialist (INFRA_SPECIALIST_MODE=1)." >&2
-  echo "      Ensure credentials are scoped per foundation/SPEC.md §10.b and §10.c checklist." >&2
+  echo "      Ensure credentials are scoped per the checklist above." >&2
 else
   echo "ERRO: Ambiente nao reconhecido como CloudShell nem como Infra Specialist local." >&2
   echo "" >&2
   echo "      Fluxo A (preferido) — AWS CloudShell:" >&2
-  echo "        Abra o CloudShell no console AWS (conta 016098071081)." >&2
+  echo "        Abra o CloudShell no console AWS (conta AWS)." >&2
   echo "        git clone https://github.com/marcoaureliomenezes/portifolio.git" >&2
   echo "        cd portifolio && bash scripts/bootstrap-oidc.sh" >&2
   echo "" >&2
   echo "      Fluxo B — Maquina local (Infra Specialist autorizado):" >&2
   echo "        INFRA_SPECIALIST_MODE=1 bash scripts/bootstrap-oidc.sh" >&2
-  echo "        Cumpra o checklist de foundation/SPEC.md §10.b e §10.c antes de usar." >&2
+  echo "        Cumpra o checklist da guarda de ambiente do script antes de usar." >&2
   echo "" >&2
   echo "      Desenvolvedores (papel Developer) NAO devem executar este script localmente." >&2
-  echo "      Vide specs/foundation/SPEC.md §10.a (FR-FOUND-01)." >&2
   exit 1
 fi
 

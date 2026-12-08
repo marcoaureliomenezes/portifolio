@@ -19,8 +19,11 @@ No technology is recorded yet.
 
 ## Structure
 
-- Site content: `frontend/public/content/{pt,en,de}.json`, fetched at runtime as
-  `/content/<lang>.json` (`frontend/src/contexts/LanguageContext.tsx`); its contract is
+- Site content: the browser fetches `/content/<lang>.json` at runtime
+  (`frontend/src/contexts/LanguageContext.tsx`). In stage and prod the central panel publishes
+  those objects and the deploy never writes them (`.github/workflows/deploy.yml`,
+  `--exclude "content/*"`); `frontend/public/content/{pt,en,de}.json` is the development and
+  test seed and the build-time source of the prerendered heads. Its contract is
   `frontend/scripts/content-schema.mjs`, built on the one project schema
   `frontend/src/lib/schemas/projects.ts` and exported by `frontend/scripts/export-content-schema.mjs`
   as the JSON Schema 2020-12 `frontend/public/schema/site-content.schema.json`, which the deploy
