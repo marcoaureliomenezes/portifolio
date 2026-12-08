@@ -46,6 +46,20 @@ describe("Header", () => {
     expect(screen.getByText("Marco Menezes")).toBeInTheDocument();
   });
 
+  it("the brand is the content's footer owner", async () => {
+    const en = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, "../../../public/content/en.json"), "utf-8"),
+    );
+    en.siteChrome.footer.owner = "Test Owner";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, status: 200, json: async () => en })),
+    );
+    await renderHeader("/", "en");
+    expect(screen.getByText("Test Owner")).toBeInTheDocument();
+    expect(screen.queryByText("Marco Menezes")).toBeNull();
+  });
+
   it("renders ThemeToggle", async () => {
     await renderHeader();
     expect(screen.getByRole("switch")).toBeInTheDocument();
