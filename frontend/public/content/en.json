@@ -8,50 +8,63 @@
     "email": "marcoaurelioreislima@gmail.com",
     "cvUrl": "/cv.pdf"
   },
-  "resumeTitle": "Resume",
+  "resumeTitle": "Summary",
   "skillsTitle": "Skills",
-  "experienceTitle": "Professional Experience",
+  "experienceTitle": "Professional experience",
   "educationTitle": "Education",
   "certificationsTitle": "Certifications",
-  "responsibilities": "Responsibilities:",
+  "responsibilities": "Activities:",
   "technologies": "Technologies:",
   "gamesComingSoon": "Coming soon",
   "gamesComingSoonDesc": "Games will be listed here soon.",
-  "notFoundMessage": "Oops! Page not found",
-  "returnHome": "Return to Home",
+  "notFoundMessage": "Page not found",
+  "returnHome": "Back to home",
   "heroStatsSuffix": {
     "years": "years",
     "certs": "certifications"
   },
   "archPage": {
-    "infraDiagramTitle": "Infrastructure Diagram",
-    "techStackTitle": "Tech Stack",
-    "monthlyCostsTitle": "Monthly Costs",
+    "infraDiagramTitle": "Infrastructure diagram",
+    "techStackTitle": "Technologies",
+    "monthlyCostsTitle": "Monthly costs",
     "tableHeaderLayer": "Layer",
     "tableHeaderTechnology": "Technology",
     "tableHeaderService": "Service",
-    "tableHeaderCostUsd": "USD / month",
-    "archDecisionsTitle": "Architectural Decisions",
+    "tableHeaderCostUsd": "USD per month",
+    "archDecisionsTitle": "Architecture decisions",
     "linksTitle": "Links",
-    "linkGithubRepo": "GitHub Repository",
+    "linkGithubRepo": "GitHub repository",
     "linkTerraform": "Terraform",
     "linkSpecs": "Specs"
   },
   "header": {
-    "title": "Data Engineer | Big Data | Azure | AWS | Databricks",
-    "location": "Belo Horizonte, MG - Brazil",
+    "title": "Data engineer | Big Data | Azure | AWS | Databricks",
+    "location": "Belo Horizonte, MG, Brazil",
     "viewEmail": "Email"
   },
-  "heroTagline": "Data Engineering at Scale with AI Augmented Capabilities",
+  "heroTagline": "Data pipelines on Spark and Databricks, written with coding agents.",
   "siteChrome": {
-    "nav": { "label": "Main navigation", "resume": "Resume", "projects": "Projects", "blog": "Blog" },
-    "theme": { "toLight": "Switch to light theme", "toDark": "Switch to dark theme" },
-    "language": { "label": "Select language" },
-    "breadcrumb": { "label": "Breadcrumb", "projects": "Projects" },
+    "nav": {
+      "label": "Main navigation",
+      "resume": "Resume",
+      "projects": "Projects",
+      "blog": "Blog"
+    },
+    "theme": {
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme"
+    },
+    "language": {
+      "label": "Select language"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "projects": "Projects"
+    },
     "backToProjects": "Back to projects",
     "blog": {
       "title": "Blog",
-      "intro": "Notes on data engineering and the tools I build.",
+      "intro": "Notes on data engineering and tools.",
       "empty": "No posts yet.",
       "tagsLabel": "Tags",
       "filteredBy": "Posts tagged",
@@ -70,13 +83,13 @@
     "downloadCv": "Download CV"
   },
   "resume": {
-    "short": "From Mechatronics Engineering labs to leading AI-augmented data pipeline migrations at one of Brazil's largest banks. The path isn't obvious — and that's precisely the point. Most engineers learn data tools. I started with control theory, physics, and embedded systems, which gave me something most data engineers don't have...",
-    "full": "I come from Mechatronics Engineering — calculus, physics, control systems, electronics. That's not a detour from data engineering; it's the foundation for how I think about every system I build: analytically, with attention to constraints, trade-offs, and fundamentals.\n\nI started my career as a Data Engineer Jr building pipelines in a fully on-premises Cloudera environment — PySpark, Hive, Shell scripting, Linux. Getting close to the infrastructure layer built a deep instinct for how data actually moves, and where systems break.\n\nIn 2022, everything shifted to Azure and Databricks. I started by helping with migrations and over time I was leading them — pipeline by pipeline, mapping datasets, creating Data Domains, making the architectural decisions that only surface when you move from one paradigm to another. Each migration required optimization, not just translation. To stay grounded in what I was building, I studied cloud architecture intensely and earned multiple certifications along the way. For me, a certification is confirmation I've mastered something, not a badge to collect.\n\nThe AI chapter started in 2023 with GitHub Copilot in personal projects. By 2024, it was integrated into my daily workflow at work. In 2025, I was selected for an internal AI pilot program introducing Devin and Windsurf to our team — and was recognized for adapting faster than most. Today I'm leading large-scale migrations of SAS and PowerCenter pipelines to Databricks, applying AI-augmented development at scale — not as a shortcut, but as a force multiplier for engineering judgment.\n\nOn the personal side, I build with Claude Code and Codex: multi-agent systems, spec-driven development, context engineering. The reason is simple — I want to understand where this is going, and I want to build things that are genuinely useful to people, while sharpening skills that will matter for years.\n\nA few things that define how I work: I always ask what the trade-offs are between approaches before committing. When a problem feels complex, I break it into parts with clear boundaries, solve each one, and reassemble. I use analogies to make the abstract concrete. If a project requires me to learn something new, I see that as the most interesting part — not a cost.\n\nI believe the engineers who will matter most in the next decade are the ones who understand both the craft and the tools well enough to use one to make the other better. That's the direction I'm moving.\n\nOutside work: I play guitar and sing, read whenever I can, and put my family at the center of everything."
+    "short": "I have been a data engineer at Santander (F1rst) since 2021. Today I lead the migration of SAS and PowerCenter pipelines to Databricks. My degree is in control and automation, from UFOP.",
+    "full": "I graduated in Control and Automation Engineering from UFOP in 2018. My thesis covered electric shower temperature controllers. During the course I taught at a technical school in Ouro Preto for three years.\n\nMy first data job was at Trie Engenharia, in 2020. There I worked on a Python tool that processed data from cement plants. In May 2021 I joined Santander through F1rst. I started as a junior data engineer in the Finance domain. The pipelines ran on Cloudera, inside the bank, with PySpark and Hive.\n\nIn 2022 the bank moved those workloads to Azure and Databricks. I helped with the first migrations. Later I ran the ones for the Internal Systems domain. Between 2023 and 2025 I earned 9 certifications in Azure, Databricks, AWS and Airflow. In February 2024 I became a senior engineer.\n\nI have used coding assistants since 2023, when I started with GitHub Copilot on personal projects. In 2025 I took part in the internal pilot that brought Devin and Windsurf to my team. The current migration moves workloads off SAS and PowerCenter. Windsurf and Devin write the first version of the code. The larger reviews go through Claude Code.\n\nOutside the bank I write software with Claude Code and Codex. I maintain dadaia-workspace and rand-engine on PyPI. My son Tauan and I make browser games. I play guitar and sing."
   },
   "skills": [
     {
-      "title": "Programming Languages",
-      "icon": "💻",
+      "title": "Programming languages",
+      "icon": "",
       "skills": [
         "Python (10+ yrs)",
         "SQL (5+ yrs)",
@@ -87,8 +100,8 @@
       "id": "programming-languages"
     },
     {
-      "title": "Cloud Providers",
-      "icon": "☁️",
+      "title": "Cloud",
+      "icon": "",
       "skills": [
         "AWS",
         "Azure",
@@ -98,7 +111,7 @@
     },
     {
       "title": "Data platforms",
-      "icon": "🏗️",
+      "icon": "",
       "skills": [
         "Hadoop",
         "Hive",
@@ -109,8 +122,8 @@
       "id": "on-premises-data-technologies"
     },
     {
-      "title": "AI / Modern Tooling",
-      "icon": "🤖",
+      "title": "AI and coding agents",
+      "icon": "",
       "skills": [
         "AI",
         "LLM",
@@ -127,8 +140,8 @@
       "id": "ai-modern-tooling"
     },
     {
-      "title": "DevOps Technologies",
-      "icon": "🔧",
+      "title": "DevOps",
+      "icon": "",
       "skills": [
         "Git",
         "GitHub",
@@ -142,33 +155,33 @@
     },
     {
       "title": "Languages",
-      "icon": "🌍",
+      "icon": "",
       "skills": [
-        "Portuguese (Native)",
-        "English (Native or Bilingual)",
-        "German (Full Professional)"
+        "Portuguese (native)",
+        "English (native or bilingual)",
+        "German (professional)"
       ],
       "id": "languages"
     }
   ],
   "experiences": [
     {
-      "company": "Santander Brazil - F1rst Digital Services",
-      "fullName": "Santander Brazil - F1rst Digital Services",
-      "location": "Belo Horizonte, MG - Brazil",
-      "totalPeriod": "05-2021 to Present (5y 1m)",
+      "company": "Santander Brazil (F1rst Digital Services)",
+      "fullName": "Santander Brazil (F1rst Digital Services)",
+      "location": "Belo Horizonte, MG, Brazil",
+      "totalPeriod": "05-2021 to Present",
       "type": "main",
       "roles": [
         {
-          "title": "Senior Data Engineer",
+          "title": "Senior data engineer",
           "period": "02-2024 to Present",
           "responsibilities": [
-            "Technical leadership in large-scale pipeline migration from SAS/Oracle → Azure + Databricks using AI-augmented engineering, driving execution autonomously.",
-            "Internal pilot of coding agents (Devin) at Santander — first use of an autonomous code agent at the bank, laying the foundation for scaling the practice.",
-            "Established Spec-Driven Development + TDD standards applied to AI-assisted data engineering development.",
-            "Dissemination of AI tooling practices (GitHub Copilot, Claude Code, Codex) across technical teams in the domain.",
-            "Architecture and implementation of streaming pipelines for transactional data replication from IBM DB2 to Amazon Aurora via Kafka/MSK CDC.",
-            "Developed Databricks pipelines (medallion architecture) in the Accounts & Fees and Finance business domains."
+            "Lead the move of SAS and Oracle pipelines to Azure and Databricks.",
+            "Took part in the internal Devin pilot, the first autonomous coding agent used at the bank.",
+            "Set Spec-Driven Development and TDD as the standard for pipeline code written with agents.",
+            "Taught other teams in the domain to use GitHub Copilot and Claude Code.",
+            "Designed and built the replication of transactional data from IBM DB2 to Amazon Aurora with CDC on Kafka and Amazon MSK.",
+            "Developed Databricks pipelines with the medallion architecture for the Accounts and Fees domain in 2024 and for Finance in 2025."
           ],
           "skills": [
             "Data Architecture",
@@ -185,29 +198,29 @@
             "Devin",
             "Windsurf",
             "Spec-Driven Development",
-            "TDD com AI"
+            "TDD with AI"
           ],
           "highlightProject": {
-            "title": "SAS → Azure + Databricks Migration",
-            "body": "Driving solo the re-architecture of critical SAS data pipelines to the modern Azure Data Factory + Databricks stack with medallion architecture. Replaces costly and slow batch processes with elastic pipelines. Execution toolchain: Windsurf + Devin for code generation, GitHub Copilot for interactive editing, Claude Code for refactors and larger reviews. In-house auxiliary tooling built to accelerate SAS legacy analysis and migration spec generation.",
+            "title": "Migration from SAS to Azure and Databricks",
+            "body": "I run the migration of pipelines from SAS to Azure Data Factory and Databricks on my own, with the medallion architecture. The SAS batch jobs were expensive and slow. Windsurf and Devin generate the new code. I use GitHub Copilot to edit and Claude Code for the larger reviews. My own tools read the old SAS code and produce the specs for each migration.",
             "impact": [
-              "Migration time reduction: 12 months → 2 months (project execution SLA)",
-              "Solo execution made viable by AI-augmented engineering",
-              "Legacy SAS stack → Azure Data Factory + Databricks (medallion architecture)",
-              "Devin pilot at the bank — foundation for scaling the practice"
+              "The project's delivery time fell from 12 months to 2.",
+              "Did the migration alone with Windsurf and Devin.",
+              "Azure Data Factory with Databricks replaced SAS.",
+              "First use of Devin inside the bank."
             ]
           },
           "id": "santander-brazil-f1rst-digital-services-senior-data-engineer-02-2024-to-present"
         },
         {
-          "title": "Mid-level Data Engineer",
+          "title": "Mid-level data engineer",
           "period": "07-2022 to 02-2024",
           "responsibilities": [
-            "Internal Systems business domain — Operational Decommissioning Plan and migration to cloud.",
-            "Migrated systems from on-premises (Cloudera) to Azure + Databricks.",
-            "Configured ADLS, Key Vault, Azure Data Factory, Event Hub, and Service Principals.",
-            "Developed pipelines using Databricks (Python, SQL, Scala) and BMC Control-M for orchestration.",
-            "Implemented Data Mesh and Medallion architecture for internal systems."
+            "Worked in the Internal Systems domain, on the bank's Operational Decommissioning Plan.",
+            "Migrated systems from on-premises Cloudera to Azure and Databricks.",
+            "Configured ADLS, Key Vault, Azure Data Factory, Event Hub and Service Principals.",
+            "Wrote Databricks pipelines in Python and SQL. BMC Control-M ran the orchestration.",
+            "Applied Data Mesh and the medallion architecture to those systems."
           ],
           "skills": [
             "Python",
@@ -226,13 +239,13 @@
           "id": "santander-brazil-f1rst-digital-services-mid-level-data-engineer-07-2022-to-02-2024"
         },
         {
-          "title": "Data Engineer",
+          "title": "Junior data engineer",
           "period": "05-2021 to 07-2022",
           "responsibilities": [
-            "Finance business domain — initially monitoring and maintaining batch pipelines built on Hadoop/Spark/Hive.",
-            "Developed ETL pipelines for financial and regulatory reports using PySpark and SQL.",
-            "Automated file watchers and file transfers using Shell scripting with BMC Control-M orchestration.",
-            "Worked in Scrum/Kanban with CI/CD practices."
+            "Started in the Finance domain. Monitored batch pipelines that ran on Hadoop with Spark and Hive.",
+            "Wrote ETL pipelines in PySpark and SQL for financial and regulatory reports.",
+            "Automated file watchers and file transfers with Shell and BMC Control-M.",
+            "Worked with Scrum and Kanban on teams that used CI/CD."
           ],
           "skills": [
             "Python",
@@ -256,16 +269,16 @@
     {
       "company": "Trie Engenharia",
       "fullName": "Trie Engenharia",
-      "location": "Belo Horizonte, MG - Brazil (Remote)",
+      "location": "Belo Horizonte, MG, Brazil (remote)",
       "totalPeriod": "11-2020 to 05-2021",
       "type": "main",
       "roles": [
         {
-          "title": "Data Analyst Jr",
+          "title": "Junior data analyst",
           "period": "11-2020 to 05-2021",
           "responsibilities": [
-            "Brief involvement in a Python-based tool for data ingestion and processing using the Lambda architecture, serving the cement industry — data from industrial plants and collaborators fed into dashboards, reports, and BI.",
-            "Developed a JupyterLab extension in Python (back-end) and React (front-end) integrating with OpenFOAM CFD software for simulating cement furnaces."
+            "Helped write a Python tool with a Lambda architecture for the cement industry. Its data fed dashboards and reports.",
+            "Built a JupyterLab extension with Python on the back end and React on the front end. It connected to OpenFOAM to simulate cement kilns."
           ],
           "skills": [
             "Python",
@@ -287,20 +300,20 @@
     {
       "company": "Colégio Técnico Inconfidentes Álvares Maciel",
       "fullName": "Colégio Técnico Inconfidentes Álvares Maciel",
-      "location": "Ouro Preto, MG - Brazil",
+      "location": "Ouro Preto, MG, Brazil",
       "totalPeriod": "04-2015 to 07-2018 (3y 4m)",
       "type": "minor",
       "roles": [
         {
-          "title": "Adjunct Instructor",
+          "title": "Assistant teacher",
           "period": "04-2015 to 07-2018",
           "responsibilities": [
-            "Taught Industrial Mechanics, Electrotechnics, and Occupational Safety for technical vocational students.",
-            "Key subjects: CNC Machine Programming (computer-assisted processes and integrated manufacturing).",
-            "Introduction to Hydraulics and Pneumatics (FluidSIM simulation software).",
-            "Technical Drawing II (AutoCAD).",
-            "Introduction to Computer Science (basics, operating systems, MS Office).",
-            "Applied Mathematics in Electrotechnics."
+            "Taught in the Industrial Mechanics and Electrotechnics technical programs.",
+            "Ran the CNC machine programming class.",
+            "Covered hydraulics and pneumatics with the FluidSIM simulator.",
+            "Gave the Technical Drawing II class with AutoCAD.",
+            "Introduced operating systems and MS Office in the computing class.",
+            "Taught mathematics applied to electrotechnics."
           ],
           "skills": [
             "Teaching",
@@ -322,17 +335,17 @@
     {
       "company": "Universidade Federal de Ouro Preto",
       "fullName": "Universidade Federal de Ouro Preto",
-      "location": "Ouro Preto, MG - Brazil",
+      "location": "Ouro Preto, MG, Brazil",
       "totalPeriod": "08-2016 to 08-2017 (1y 1m)",
       "type": "minor",
       "roles": [
         {
-          "title": "Laboratory Assistant",
+          "title": "Laboratory assistant",
           "period": "08-2016 to 08-2017",
           "responsibilities": [
-            "Hardware developer for control and power electronics systems.",
-            "Firmware developer in embedded C on microcontroller for a gas furnace thermal testing project.",
-            "Implemented a time-based temperature control system for the furnace."
+            "Built hardware for control systems and power electronics at the UFOP laboratory.",
+            "Wrote the microcontroller firmware in C for a gas furnace used in thermal tests.",
+            "Implemented the furnace's temperature control."
           ],
           "skills": [
             "Embedded C",
@@ -354,16 +367,16 @@
     {
       "company": "Analógica Instrumentação e Controle",
       "fullName": "Analógica Instrumentação e Controle",
-      "location": "Belo Horizonte, MG - Brazil",
+      "location": "Belo Horizonte, MG, Brazil",
       "totalPeriod": "01-2015 to 02-2015 (2m)",
       "type": "minor",
       "roles": [
         {
-          "title": "Summer Internship",
+          "title": "Summer intern",
           "period": "01-2015 to 02-2015",
           "responsibilities": [
-            "Software development for data acquisition applied to inventory management in fuel stations.",
-            "Built the interface between a Raspberry Pi and TLS-300 (device for measuring fuel tank parameters) using Python."
+            "Wrote the Python software that read fuel station tanks and tracked their stock.",
+            "Connected a Raspberry Pi to the TLS-300, the device that gauges the tanks."
           ],
           "skills": [
             "Python",
@@ -385,13 +398,13 @@
   ],
   "education": {
     "degreeLevel": "Bachelor",
-    "degreeField": "Control and Automation / Mechatronics Engineering",
+    "degreeField": "Control and Automation Engineering (Mechatronics)",
     "institution": "Federal University of Ouro Preto",
-    "location": "MG - Brazil",
+    "location": "Ouro Preto, MG, Brazil",
     "period": "08/2018",
-    "courseworkLabel": "Relevant coursework",
+    "courseworkLabel": "Coursework",
     "coursework": "Python, C/C++, embedded systems, control systems design, robotics and AI",
-    "thesisLabel": "Bachelor Thesis",
+    "thesisLabel": "Bachelor thesis",
     "thesis": "Analysis of the Dynamics and Design of Temperature Controllers for Electric Showers.",
     "thesisLink": "https://www.monografias.ufop.br/handle/35400000/1342",
     "id": "education-federal-university-of-ouro-preto"
@@ -406,7 +419,7 @@
       "level": "Foundational",
       "icon": "images/badges/aws_practitioner.png",
       "link": "#",
-      "description": "Foundational certification covering AI and machine learning concepts on AWS, including generative AI, responsible AI, and AWS AI/ML services.",
+      "description": "AI and machine learning basics on AWS.",
       "priority": 1,
       "id": "aws-aws-ai-practitioner"
     },
@@ -419,12 +432,12 @@
       "level": "Associate",
       "icon": "images/badges/aws_solutions_architect_associate.png",
       "link": "https://www.credly.com/badges/3d7aeb44-78db-430f-8103-550f89660989/public_url",
-      "description": "Certification in AWS solutions architecture, covering design of distributed systems, high availability, fault tolerance, and cost optimization. Includes services like EC2, VPC, S3, RDS, Lambda, and CloudFormation.",
+      "description": "Covers the design of distributed systems on AWS with high availability.",
       "priority": 2,
       "id": "aws-aws-solutions-architect"
     },
     {
-      "name": "Curso de Alemão",
+      "name": "German course",
       "issuer": "Instituto de Idiomas",
       "category": "Languages",
       "date": "2024",
@@ -432,7 +445,7 @@
       "level": "B1",
       "icon": "",
       "link": "#",
-      "description": "German language certification at B1 level (Intermediate), demonstrating full professional communication skills in German.",
+      "description": "German at level B1, intermediate.",
       "priority": 3,
       "id": "languages-curso-de-alemao-nivel-b1"
     },
@@ -445,7 +458,7 @@
       "level": "Associate",
       "icon": "images/badges/aws_data_engineer_associate.png",
       "link": "https://www.credly.com/badges/831befd4-10d8-47db-97c7-021b3915be1f/linked_in?t=ss25e1",
-      "description": "Advanced AWS data engineering certification covering pipelines, ETL, storage, and data analysis at scale. Includes services like Glue, Redshift, Kinesis, EMR, and Lake Formation.",
+      "description": "Data engineering on AWS with Glue, Redshift, Kinesis and EMR.",
       "priority": 4,
       "id": "aws-aws-data-engineer"
     },
@@ -458,7 +471,7 @@
       "level": "Associate",
       "icon": "images/databricks_de_associate.png",
       "link": "https://credentials.databricks.com/dd82d9bc-fa36-4ea2-8e27-5683c0623401#acc.IaG8HjC2",
-      "description": "Specialization in data engineering with Apache Spark, Delta Lake, and modern data architectures. Covers ETL, streaming, performance tuning, and data governance.",
+      "description": "Data engineering with Apache Spark and Delta Lake on Databricks.",
       "priority": 5,
       "id": "databricks-spark-data-engineer-associate"
     },
@@ -471,7 +484,7 @@
       "level": "Associate",
       "icon": "images/databricks_spark_dev.png",
       "link": "https://credentials.databricks.com/c7fa2bce-f333-4b95-a92d-36a5921b71f8#acc.HpcOW6i5",
-      "description": "Certification in developing Apache Spark applications for distributed data processing. Includes DataFrame API, SQL, RDD, and performance optimization.",
+      "description": "Apache Spark applications with the DataFrame API and Spark SQL.",
       "priority": 6,
       "id": "databricks-spark-developer-associate"
     },
@@ -484,7 +497,7 @@
       "level": "Foundational",
       "icon": "images/badges/aws_practitioner.png",
       "link": "https://www.credly.com/badges/7b3fe40d-4525-4b6b-bd1f-be2c90bfbac4/linked_in?t=seidpj",
-      "description": "Foundational certification covering AWS Cloud basics, core services, security, architecture, and cost optimization best practices.",
+      "description": "Basic concepts of the AWS cloud.",
       "priority": 7,
       "id": "aws-aws-cloud-practitioner"
     },
@@ -497,7 +510,7 @@
       "level": "Fundamentals",
       "icon": "images/badges/airflow_fundamentals.png",
       "link": "https://www.credly.com/badges/8b32e72a-de5c-4625-9c69-6b8d6669e18d/linked_in?t=s0dqu1",
-      "description": "Certification in workflow orchestration with Apache Airflow for data pipeline automation. Covers DAGs, operators, sensors, and best practices.",
+      "description": "Pipeline orchestration with DAGs on Apache Airflow.",
       "priority": 8,
       "id": "others-apache-airflow-fundamentals"
     },
@@ -510,7 +523,7 @@
       "level": "Associate",
       "icon": "images/dp-203.png",
       "link": "https://learn.microsoft.com/api/credentials/share/pt-br/MarcoAurelioMenezes-1325/30F1ECB9883A367D?sharingId=6EB3B3C8CB10453A",
-      "description": "Data engineering certification on Azure, covering Azure Data Factory, Synapse Analytics, Data Lake Storage, and streaming services.",
+      "description": "Azure data work with Data Factory and Synapse Analytics.",
       "priority": 9,
       "id": "azure-azure-data-engineer-associate"
     },
@@ -523,7 +536,7 @@
       "level": "Fundamentals",
       "icon": "images/az-900.png",
       "link": "https://learn.microsoft.com/api/credentials/share/pt-br/MarcoAurelioMenezes-1325/597D7B171F02B812?sharingId=6EB3B3C8CB10453A",
-      "description": "Microsoft Azure fundamental certification covering cloud computing concepts, core services, and pricing models.",
+      "description": "Cloud computing concepts on Azure.",
       "priority": 10,
       "id": "azure-azure-fundamentals"
     },
@@ -536,7 +549,7 @@
       "level": "Advanced",
       "icon": "images/badges/santander-dea.svg",
       "link": "#",
-      "description": "Advanced internal data engineering certification from Santander Brazil. Top 10 ranking after technical case and comprehensive exam covering Big Data, Cloud, and distributed architectures.",
+      "description": "Internal Santander Brasil certification in data engineering. I placed in the top 10 after a technical case and an exam.",
       "priority": 11,
       "id": "data-master-santander-data-engineer"
     }
@@ -544,7 +557,7 @@
   "projectsV2": {
     "index": {
       "title": "Projects",
-      "description": "A selection of projects I built — from AI agent ecosystems to data engineering portfolio and games with my son."
+      "description": "Projects I built outside the bank: dadaia-workspace, rand-engine, this site and the games with my son Tauan."
     },
     "list": [
       {
@@ -552,11 +565,11 @@
         "kind": "library",
         "hero": {
           "title": "dadaia-workspace",
-          "tagline": "A local-first, spec-driven workspace that gives AI agents current context, a document-governed lifecycle and anti-slop boundaries.",
+          "tagline": "A CLI that sets up a working folder for coding agents. The rules live in AGENTS.md and a gate blocks what they forbid.",
           "media": [
             {
               "type": "video",
-              "alt": "A terminal runs dadaia-workspace init for a directory named demo with the claude harness and prints Harness: claude. Listing demo shows .agents, AGENTS.md, .claude and .dadaia. Running doctor in demo prints exit 0.",
+              "alt": "A terminal runs dadaia-workspace init for a directory named demo with the claude harness and prints Harness: claude. The demo folder then holds .agents, AGENTS.md, .claude and .dadaia. A doctor run in demo prints exit 0.",
               "caption": "One command makes a workspace, and doctor exits 0.",
               "desktop": {
                 "webm": "/assets/projects/dadaia-workspace/init-workspace-desktop-1af02b68.webm",
@@ -577,7 +590,7 @@
         },
         "card": {
           "cover": "/assets/projects/dadaia-workspace/init-workspace-desktop-6b93b4a0.webp",
-          "summary": "Local-first CLI on PyPI: one folder per workspace, six agent harnesses and a lifecycle carried by documents.",
+          "summary": "A CLI on PyPI. One folder per workspace and the same rules across 6 harnesses.",
           "tech": [
             "Python",
             "Claude Code",
@@ -587,8 +600,8 @@
           ]
         },
         "seo": {
-          "title": "dadaia-workspace, a spec-driven workspace for AI agents — Marco Menezes",
-          "description": "dadaia-workspace is a local-first CLI on PyPI that gives AI agents current context, a document-governed lifecycle and anti-slop boundaries across six harnesses."
+          "title": "dadaia-workspace | Marco Menezes",
+          "description": "dadaia-workspace is a CLI published on PyPI. It creates the working folder for agents like Claude Code and Codex. Its gate blocks forbidden writes."
         },
         "pypi": {
           "package": "dadaia-workspace",
@@ -599,13 +612,13 @@
         "sections": [
           {
             "id": "demand-to-merge",
-            "title": "Demand to merge",
-            "body": "A picked set goes through a grill, then SPEC, PLAN and TASKS. One task is reserved at a time and is checked off only after the reviewer's APPROVED, then closure merges feature into develop.",
+            "title": "How a demand reaches the merge",
+            "body": "A set of demands goes through a grill, then through SPEC, PLAN and TASKS. One task is reserved at a time. It is marked after the reviewer's APPROVED. The closure merges feature into develop.",
             "media": [
               {
                 "type": "svg",
-                "alt": "Demand to merge: picked set, grill, SPEC PLAN TASKS, one reserved task at a time, checked only after APPROVED, then closure with the feature to develop merge",
-                "caption": "Each step waits for the one before it.",
+                "alt": "A diagram in six steps. Chosen set, grill, SPEC PLAN TASKS, one task reserved at a time, marked after APPROVED, closure with the merge of feature into develop.",
+                "caption": "Each step waits for the previous one.",
                 "light": "/assets/projects/dadaia-workspace/demand-to-merge-light-eb742783.svg",
                 "dark": "/assets/projects/dadaia-workspace/demand-to-merge-dark-083e75fb.svg"
               }
@@ -614,11 +627,11 @@
           {
             "id": "gate-refuses",
             "title": "The gate refuses",
-            "body": "The pre-gate blocks a dadaia run outside the workspace venv. Its refusal names the blocked command and carries one fix line.",
+            "body": "The pre-gate blocks the dadaia command when it runs outside the workspace venv. Each refusal carries one fix line.",
             "media": [
               {
                 "type": "video",
-                "alt": "A terminal makes a workspace named w, then sends the pre-gate a Bash call for dadaia doctor. The gate prints a VENV GUARD refusal that names the blocked command, dadaia doctor, and one fix line, .dadaia/.venv/bin/dadaia doctor.",
+                "alt": "A terminal creates a workspace named w and then sends the pre-gate a Bash call for dadaia doctor. The gate prints a VENV GUARD refusal with the blocked command (dadaia doctor) and the fix line (.dadaia/.venv/bin/dadaia doctor).",
                 "caption": "One blocked command, one fix line.",
                 "desktop": {
                   "webm": "/assets/projects/dadaia-workspace/gate-refuses-desktop-73b4eb8d.webm",
@@ -640,12 +653,12 @@
           {
             "id": "six-harnesses",
             "title": "Six harnesses",
-            "body": "The law in AGENTS.md is authored once and read by Claude Code, Codex, Kimi Code, Cursor, Devin and GitHub Copilot. A harness differs only in serialization: event names, hook file and answer shape.",
+            "body": "The law in AGENTS.md is written once and read by Claude Code, Codex, Kimi Code, Cursor, Devin and GitHub Copilot. Across the 6 harnesses only the format of the events and of the hook file differs.",
             "media": [
               {
                 "type": "svg",
-                "alt": "One law, AGENTS.md, projected into six harnesses: Claude Code, Codex, Kimi Code, Cursor, Devin and GitHub Copilot.",
-                "caption": "One law, six harnesses.",
+                "alt": "The AGENTS.md law tied to each of the six harnesses.",
+                "caption": "The same law in all six harnesses.",
                 "light": "/assets/projects/dadaia-workspace/six-harnesses-light-5cd46b2d.svg",
                 "dark": "/assets/projects/dadaia-workspace/six-harnesses-dark-04e97be9.svg"
               }
@@ -659,7 +672,7 @@
           {
             "id": "why",
             "title": "Why it exists",
-            "body": "An agent session needs the current context of one project and clear boundaries. dadaia-workspace binds a session to one project and injects its memory and release state, and a pre-tool gate blocks writes the session may not make, each refusal with one fix line."
+            "body": "An agent like Claude Code starts each session without the state of the project. dadaia-workspace binds the session to one project and hands it that project's memory and release state. Forbidden writes stop at the gate."
           },
           {
             "id": "facts",
@@ -697,12 +710,12 @@
         "slug": "portifolio",
         "kind": "meta",
         "hero": {
-          "title": "Portfolio Architecture",
-          "tagline": "How this site is built, hosted, and maintained."
+          "title": "Architecture of this portfolio",
+          "tagline": "How this site is built and hosted."
         },
         "card": {
           "cover": "/assets/projects/portifolio/cover-541d649e.svg",
-          "summary": "Portfolio site built with React + Vite, hosted on AWS with S3 + CloudFront + Route53, with CI/CD pipeline via GitHub Actions + OIDC.",
+          "summary": "A React and Vite site. It sits on AWS, in S3 behind CloudFront. GitHub Actions deploys it with OIDC.",
           "tech": [
             "React",
             "TypeScript",
@@ -712,39 +725,39 @@
           ]
         },
         "seo": {
-          "title": "Portfolio Architecture — Marco Menezes",
-          "description": "Stack, terraform infra, monthly costs, and architectural decisions for marco-menezes.com."
+          "title": "Portfolio architecture | Marco Menezes",
+          "description": "Technologies, Terraform, monthly costs and architecture decisions of marco-menezes.com."
         },
         "diagram": "/assets/projects/portifolio/architecture-light-ebbd2299.svg",
-        "diagramAlt": "Portfolio infrastructure diagram: S3, CloudFront, Route53, GitHub Actions CI/CD.",
+        "diagramAlt": "Diagram of this site's infrastructure, with S3, CloudFront, Route53 and GitHub Actions.",
         "sections": [
           {
             "id": "overview",
             "title": "Overview",
-            "body": "This portfolio is a React SPA hosted on AWS. The frontend is built with Vite and served via CloudFront with OAC over S3. Infrastructure is managed with Terraform and deployment automated via GitHub Actions with OIDC."
+            "body": "This portfolio is a React SPA hosted on AWS. Vite builds the frontend, which CloudFront serves from an S3 bucket with OAC. The infrastructure lives in Terraform and GitHub Actions deploys with OIDC."
           },
           {
             "id": "engineering",
             "title": "Engineering",
-            "body": "Zero long-lived AWS keys: authentication via OIDC directly from GitHub Actions. Two environments (stage + prod) with identical pipelines. Automated tests with Vitest + RTL + Playwright + LHCI before any deployment."
+            "body": "GitHub Actions authenticates to AWS through OIDC, with no long-lived key. Stage and prod use the same pipeline. Tests with Vitest, RTL, Playwright and LHCI run before each deploy."
           }
         ],
         "stack": [
           {
             "layer": "Frontend",
-            "tech": "React 18 + Vite 7 + TypeScript 5.5"
+            "tech": "React 18, Vite 7, TypeScript 5.5"
           },
           {
             "layer": "UI",
-            "tech": "Tailwind CSS 3 + shadcn/ui (pruned)"
+            "tech": "Tailwind CSS 3, shadcn/ui (pruned)"
           },
           {
             "layer": "Testing",
-            "tech": "Vitest + RTL + Playwright + LHCI"
+            "tech": "Vitest, RTL, Playwright, LHCI"
           },
           {
             "layer": "Infra",
-            "tech": "S3 (OAC) + CloudFront + ACM + Route53"
+            "tech": "S3 (OAC), CloudFront, ACM, Route53"
           },
           {
             "layer": "IaC",
@@ -752,7 +765,7 @@
           },
           {
             "layer": "CI/CD",
-            "tech": "GitHub Actions with OIDC (no long-lived keys)"
+            "tech": "GitHub Actions with OIDC, no long-lived key"
           }
         ],
         "costs": [
@@ -779,23 +792,23 @@
         ],
         "decisions": [
           {
-            "title": "React/Vite instead of Next.js or Astro",
-            "rationale": "High ROI for 5 static routes; no need for SSR or edge rendering.",
+            "title": "Why React and Vite",
+            "rationale": "The site has 5 static routes. SSR and edge rendering would go unused.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/memory/architecture.html"
           },
           {
-            "title": "2 AWS environments (stage + prod), local dev",
-            "rationale": "Explicit gate before prod with no additional cost.",
+            "title": "Two AWS environments, stage and prod",
+            "rationale": "The 2 environments run the same pipeline, and stage comes before prod. A second environment added no cost.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/releases/projects-cluster-v1/SPEC.md"
           },
           {
-            "title": "OIDC without long-lived AWS keys",
-            "rationale": "No persisted AWS secrets; trust restricted to the portfolio repo.",
+            "title": "AWS sign-in through OIDC",
+            "rationale": "No AWS secret is stored on GitHub. The role trusts this repository only.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/releases/projects-cluster-v1/SPEC.md"
           },
           {
-            "title": "CMS-lite on the roadmap (not in P0)",
-            "rationale": "Future content updates without redeploy, without extra complexity now.",
+            "title": "Text edits without a deploy come later",
+            "rationale": "Text edits without a redeploy are planned. The first version shipped without that part.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/releases/projects-cluster-v1/SPEC.md"
           }
         ],
@@ -815,7 +828,7 @@
         },
         "card": {
           "cover": "/assets/projects/tauan-games/cover-96c63ff3.svg",
-          "summary": "Two browser games built with Three.js and Phaser together with my son Tauan — an aerial shooter and a recreation of the dinosaur game.",
+          "summary": "Two browser games made with my son Tauan. One is a spaceship shooter in Three.js. The other remakes the Chrome dinosaur game with Phaser.",
           "tech": [
             "Three.js",
             "Phaser",
@@ -825,8 +838,8 @@
           ]
         },
         "seo": {
-          "title": "tauan-games — Marco Menezes",
-          "description": "Browser games developed with Tauan: Aero Fighters (Three.js) and tauan-trex (Phaser)."
+          "title": "tauan-games | Marco Menezes",
+          "description": "Browser games I made with my son Tauan: Aero Fighters (Three.js) and tauan-trex (Phaser)."
         },
         "items": [
           {
@@ -834,7 +847,7 @@
             "title": "Aero Fighters",
             "engine": "Three.js",
             "cover": "/assets/projects/tauan-games/aero-fighters-cover-8145e44e.svg",
-            "body": "An aerial shooter built with Three.js. Born from the desire to create something playable together with Tauan, exploring basic physics, sprites, and keyboard controls in the browser.",
+            "body": "A spaceship shooter made with Three.js. Tauan and I used it to learn basic physics and keyboard controls.",
             "repo": "https://github.com/marcoaureliomenezes/tauan-games",
             "playUrl": "https://marcoaureliomenezes.github.io/tauan-games/aero-fighters/"
           },
@@ -843,7 +856,7 @@
             "title": "tauan-trex",
             "engine": "Phaser",
             "cover": "/assets/projects/tauan-games/tauan-trex-cover-815faa2e.svg",
-            "body": "A recreation of the classic Chrome dinosaur game with Phaser, personalised with elements designed by Tauan. A weekend project to learn keyboard events and animation.",
+            "body": "A version of the Chrome dinosaur game made with Phaser. The drawings are Tauan's. We made it over a weekend to learn Phaser's keyboard events.",
             "repo": "https://github.com/marcoaureliomenezes/tauan-games",
             "playUrl": "https://marcoaureliomenezes.github.io/tauan-games/tauan-trex/"
           }
@@ -854,12 +867,12 @@
         "kind": "library",
         "hero": {
           "title": "rand-engine",
-          "tagline": "Synthetic data from a declarative spec, for batch and streaming.",
+          "tagline": "A Python library that generates synthetic data from a spec.",
           "media": [
             {
               "type": "video",
-              "alt": "A terminal runs one Python command. It builds a DataGenerator from a two-column spec, age as an integer from 18 to 80 and plan as free or pro, with seed 42 and 5 rows, and prints a table with the columns age and plan and 5 rows.",
-              "caption": "A spec in, a seeded DataFrame out.",
+              "alt": "A terminal runs a Python command. It creates a DataGenerator with seed 42 for 5 rows. The age column is an integer from 18 to 80. Then plan is free or pro. The output is a table of 5 rows with age and plan.",
+              "caption": "A spec becomes a seeded DataFrame.",
               "desktop": {
                 "webm": "/assets/projects/rand-engine/spec-to-dataframe-desktop-e74c34e8.webm",
                 "mp4": "/assets/projects/rand-engine/spec-to-dataframe-desktop-489d4b89.mp4",
@@ -887,8 +900,8 @@
           ]
         },
         "seo": {
-          "title": "rand-engine — Marco Menezes",
-          "description": "rand-engine — open-source Python library on PyPI that generates seeded synthetic data from a declarative spec."
+          "title": "rand-engine | Marco Menezes",
+          "description": "rand-engine is an open-source Python library published on PyPI. It generates seeded synthetic data."
         },
         "pypi": {
           "package": "rand-engine",
@@ -899,11 +912,11 @@
           {
             "id": "related-tables",
             "title": "Related tables",
-            "body": "Related tables share the parent's pk spec with the child's fk, so keys stay consistent. Here orders.customer_id is an fk to the customer_id pk of customers.",
+            "body": "The child table's fk uses the same spec as the parent table's pk. Both tables end up with matching keys. Here orders.customer_id is an fk to the customer_id pk of customers.",
             "media": [
               {
                 "type": "svg",
-                "alt": "Two tables. The customers table has customer_id, marked pk, and city, with rows 1 Rio, 2 Recife and 3 Rio. The orders table has order_id, marked pk, and customer_id, marked fk, with orders 1, 2 and 3 pointing at customers 2, 1 and 2.",
+                "alt": "Two tables. In customers the columns are customer_id (pk) and city. The cities are Rio in rows 1 and 3 and Recife in row 2. Then orders has order_id (pk) and customer_id (fk). Two orders point to customer 2 and one to customer 1.",
                 "caption": "orders.customer_id is a foreign key to customers.customer_id. The rows drawn are illustrative.",
                 "light": "/assets/projects/rand-engine/related-tables-light-d0080420.svg",
                 "dark": "/assets/projects/rand-engine/related-tables-dark-096fac75.svg"
@@ -913,11 +926,11 @@
           {
             "id": "event-stream",
             "title": "Event streams",
-            "body": "stream_dict yields an infinite generator of dicts, and the caller stops it. Its event_id is a pk that continues across microbatches, so its values never repeat.",
+            "body": "stream_dict returns an endless generator of dicts. The caller decides when to stop. Its event_id is a pk that continues across micro-batches, so the values never repeat.",
             "media": [
               {
                 "type": "svg",
-                "alt": "A generator built with DataGenerator(spec, seed=1).size(10).stream_dict() emits records one after another, with event_id 1, 2, 3 and 4, each beside a timestamp_created field, and a label says that it never ends.",
+                "alt": "A generator created with DataGenerator(spec, seed=1).size(10).stream_dict() emits records in sequence. The records carry event_id 1 to 4 and a timestamp_created field. A label says it never ends.",
                 "caption": "Each record carries the next event_id, and the stream never ends.",
                 "light": "/assets/projects/rand-engine/event-stream-light-439624ee.svg",
                 "dark": "/assets/projects/rand-engine/event-stream-dark-6ccf0809.svg"
@@ -927,12 +940,12 @@
           {
             "id": "files-in-parts",
             "title": "Files in parts",
-            "body": "Writing with numFiles above 1 saves a folder of part files instead of one file. The pk values never repeat between parts.",
+            "body": "With numFiles above 1 the save writes a folder of part files. The pk values never repeat across the parts.",
             "media": [
               {
                 "type": "video",
-                "alt": "A terminal runs one Python command that writes 1000 rows of a pk column named id to a CSV file with numFiles set to 3. A second command lists the output folder, which holds three files named part_, an id and .csv.",
-                "caption": "One save, three part files.",
+                "alt": "A Python command writes 1000 rows of a pk column named id to CSV, with numFiles set to 3. Then the terminal lists the output folder, which holds 3 part_ files with the .csv extension.",
+                "caption": "The save writes three part files.",
                 "desktop": {
                   "webm": "/assets/projects/rand-engine/files-in-parts-desktop-4ff6ac5a.webm",
                   "mp4": "/assets/projects/rand-engine/files-in-parts-desktop-b405c89e.mp4",
@@ -958,7 +971,7 @@
           {
             "id": "why",
             "title": "Why it exists",
-            "body": "Pipelines need test data, with nulls and anomalies on demand. Related tables keep their pk and fk keys consistent across batches, streams and files."
+            "body": "I wrote rand-engine to test pipelines with data I can control. Nulls and anomalies come from the spec. The pk and fk keys match across tables in batch and in streaming."
           },
           {
             "id": "facts",
@@ -1005,12 +1018,12 @@
     "howTitle": "How it works",
     "factsTitle": "Facts"
   },
-  "featuredProjectsTitle": "Featured Projects",
-  "seeAllProjects": "All →",
+  "featuredProjectsTitle": "Featured projects",
+  "seeAllProjects": "See all",
   "earlierLabel": "Earlier",
-  "detailsOpen": "Details +",
-  "detailsClose": "Details −",
-  "storyOpen": "Read the story",
-  "storyClose": "Hide the story",
-  "impactLabel": "Impact"
+  "detailsOpen": "Show details",
+  "detailsClose": "Hide details",
+  "storyOpen": "Read more",
+  "storyClose": "Read less",
+  "impactLabel": "Results"
 }

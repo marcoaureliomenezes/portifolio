@@ -10,48 +10,61 @@
   },
   "resumeTitle": "Resumo",
   "skillsTitle": "Habilidades",
-  "experienceTitle": "Experiência Profissional",
-  "educationTitle": "Educação",
+  "experienceTitle": "Experiência profissional",
+  "educationTitle": "Formação",
   "certificationsTitle": "Certificações",
-  "responsibilities": "Responsabilidades:",
+  "responsibilities": "Atividades:",
   "technologies": "Tecnologias:",
   "gamesComingSoon": "Em construção",
   "gamesComingSoonDesc": "Os jogos serão listados aqui em breve.",
-  "notFoundMessage": "Oops! Página não encontrada",
+  "notFoundMessage": "Página não encontrada",
   "returnHome": "Voltar ao início",
   "heroStatsSuffix": {
     "years": "anos",
     "certs": "certificações"
   },
   "archPage": {
-    "infraDiagramTitle": "Diagrama de Infraestrutura",
-    "techStackTitle": "Tech Stack",
-    "monthlyCostsTitle": "Custos Mensais",
+    "infraDiagramTitle": "Diagrama de infraestrutura",
+    "techStackTitle": "Tecnologias",
+    "monthlyCostsTitle": "Custos mensais",
     "tableHeaderLayer": "Camada",
     "tableHeaderTechnology": "Tecnologia",
     "tableHeaderService": "Serviço",
-    "tableHeaderCostUsd": "USD / mês",
-    "archDecisionsTitle": "Decisões Arquiteturais",
+    "tableHeaderCostUsd": "USD por mês",
+    "archDecisionsTitle": "Decisões de arquitetura",
     "linksTitle": "Links",
-    "linkGithubRepo": "Repositório GitHub",
+    "linkGithubRepo": "Repositório no GitHub",
     "linkTerraform": "Terraform",
-    "linkSpecs": "Specs"
+    "linkSpecs": "Especificações"
   },
   "header": {
-    "title": "Engenheiro de Dados | Big Data | Azure | AWS | Databricks",
-    "location": "Belo Horizonte, MG - Brasil",
+    "title": "Engenheiro de dados | Big Data | Azure | AWS | Databricks",
+    "location": "Belo Horizonte, MG, Brasil",
     "viewEmail": "E-mail"
   },
-  "heroTagline": "Data Engineering at Scale with AI Augmented Capabilities",
+  "heroTagline": "Pipelines de dados em Spark e Databricks, escritos com agentes de código.",
   "siteChrome": {
-    "nav": { "label": "Navegação principal", "resume": "Currículo", "projects": "Projetos", "blog": "Blog" },
-    "theme": { "toLight": "Mudar para tema claro", "toDark": "Mudar para tema escuro" },
-    "language": { "label": "Selecionar idioma" },
-    "breadcrumb": { "label": "Breadcrumb", "projects": "Projetos" },
+    "nav": {
+      "label": "Navegação principal",
+      "resume": "Currículo",
+      "projects": "Projetos",
+      "blog": "Blog"
+    },
+    "theme": {
+      "toLight": "Mudar para tema claro",
+      "toDark": "Mudar para tema escuro"
+    },
+    "language": {
+      "label": "Selecionar idioma"
+    },
+    "breadcrumb": {
+      "label": "Trilha de navegação",
+      "projects": "Projetos"
+    },
     "backToProjects": "Voltar para projetos",
     "blog": {
       "title": "Blog",
-      "intro": "Notas sobre engenharia de dados e as ferramentas que construo.",
+      "intro": "Notas sobre engenharia de dados e ferramentas.",
       "empty": "Nenhum post ainda.",
       "tagsLabel": "Tags",
       "filteredBy": "Posts com a tag",
@@ -70,13 +83,13 @@
     "downloadCv": "Baixar CV"
   },
   "resume": {
-    "short": "Dos laboratórios de Engenharia Mecatrônica a liderar migrações de pipelines de dados com IA em um dos maiores bancos do Brasil. A trajetória não é óbvia — e é exatamente isso que importa. A maioria dos engenheiros aprende ferramentas de dados. Eu comecei com teoria de controle, física e sistemas embarcados, o que me deu algo que a maioria não tem...",
-    "full": "Sou formado em Engenharia de Controle e Automação / Mecatrônica — cálculo, física, sistemas de controle, eletrônica. Isso não é um desvio da engenharia de dados; é a base de como penso sobre cada sistema que construo: de forma analítica, com atenção a restrições, trade-offs e fundamentos.\n\nComecei minha carreira como Engenheiro de Dados Jr, construindo pipelines em um ambiente Cloudera totalmente on-premises — PySpark, Hive, Shell scripting, Linux. Trabalhar próximo à camada de infraestrutura me deu uma intuição sólida sobre como os dados realmente fluem e onde os sistemas falham.\n\nEm 2022, tudo migrou para Azure e Databricks. Comecei ajudando nas migrações e, com o tempo, passei a liderá-las — pipeline por pipeline, mapeando datasets, criando Data Domains, tomando as decisões arquiteturais que só surgem quando você muda de um paradigma para outro. Cada migração exigia otimização, não apenas tradução. Para me manter fundamentado no que estava construindo, estudei arquitetura de nuvem intensamente e obtive várias certificações. Para mim, uma certificação é a confirmação de que realmente dominei algo, não apenas um título a colecionar.\n\nO capítulo da IA começou em 2023 com GitHub Copilot em projetos pessoais. Em 2024, já fazia parte do meu fluxo de trabalho diário no emprego. Em 2025, fui selecionado para um programa piloto interno de IA, introduzindo Devin e Windsurf na equipe — e fui reconhecido por me adaptar mais rápido que a maioria. Hoje lidero migrações em larga escala de pipelines SAS e PowerCenter para Databricks, aplicando desenvolvimento augmentado por IA em escala — não como atalho, mas como multiplicador de força para o julgamento de engenharia.\n\nNo lado pessoal, construo com Claude Code e Codex: sistemas multi-agente, desenvolvimento spec-driven, context engineering. O motivo é simples — quero entender para onde isso está indo e construir coisas genuinamente úteis para as pessoas, enquanto aprimoro habilidades que vão importar por anos.\n\nAlgumas coisas que definem como trabalho: sempre pergunto quais são os trade-offs entre abordagens antes de me comprometer com uma. Quando um problema parece complexo, o divido em partes com fronteiras bem definidas, resolvo cada uma e reassembles. Uso analogias para tornar o abstrato concreto. Se um projeto exige que eu aprenda algo novo, vejo isso como a parte mais interessante — não como um custo.\n\nAcredito que os engenheiros que mais vão importar na próxima década são os que entendem tanto o ofício quanto as ferramentas bem o suficiente para usar um para melhorar o outro. É nessa direção que estou caminhando.\n\nFora do trabalho: toco violão e canto, leio sempre que posso, e coloco minha família no centro de tudo."
+    "short": "Sou engenheiro de dados no Santander (F1rst) desde 2021. Hoje lidero a migração de pipelines SAS e PowerCenter para Databricks. Minha graduação é em controle e automação, na UFOP.",
+    "full": "Eu me formei em Engenharia de Controle e Automação na UFOP em 2018. No TCC projetei controladores de temperatura para chuveiros elétricos. Durante o curso dei aulas em um colégio técnico de Ouro Preto por três anos.\n\nMeu primeiro trabalho com dados foi na Trie Engenharia, em 2020. Lá trabalhei em uma ferramenta em Python que processava dados de fábricas de cimento. Em maio de 2021 entrei no Santander pela F1rst. Comecei como engenheiro de dados júnior no domínio de Finanças. Os pipelines rodavam em Cloudera, dentro do banco, com PySpark e Hive.\n\nEm 2022 o banco levou essas cargas para Azure e Databricks. Ajudei nas primeiras migrações. Depois passei a conduzir as do domínio de Sistemas Internos. Entre 2023 e 2025 tirei 9 certificações de Azure, Databricks, AWS e Airflow. Em fevereiro de 2024 virei engenheiro sênior.\n\nUso assistentes de código desde 2023, quando comecei com o GitHub Copilot em projetos pessoais. Em 2025 participei do piloto interno que levou o Devin e o Windsurf para a minha equipe. A migração atual tira cargas do SAS e do PowerCenter. Windsurf e Devin escrevem a primeira versão do código. As revisões maiores passam pelo Claude Code.\n\nFora do banco escrevo software com Claude Code e Codex. Mantenho o dadaia-workspace e o rand-engine no PyPI. Também faço jogos de navegador com meu filho Tauan. Toco violão e canto."
   },
   "skills": [
     {
-      "title": "Linguagens de Programação",
-      "icon": "💻",
+      "title": "Linguagens de programação",
+      "icon": "",
       "skills": [
         "Python (10+ anos)",
         "SQL (5+ anos)",
@@ -87,8 +100,8 @@
       "id": "programming-languages"
     },
     {
-      "title": "Provedores Cloud",
-      "icon": "☁️",
+      "title": "Nuvem",
+      "icon": "",
       "skills": [
         "AWS",
         "Azure",
@@ -98,7 +111,7 @@
     },
     {
       "title": "Plataformas de dados",
-      "icon": "🏗️",
+      "icon": "",
       "skills": [
         "Hadoop",
         "Hive",
@@ -109,10 +122,10 @@
       "id": "on-premises-data-technologies"
     },
     {
-      "title": "IA / Ferramentas Modernas",
-      "icon": "🤖",
+      "title": "IA e agentes de código",
+      "icon": "",
       "skills": [
-        "AI",
+        "IA",
         "LLM",
         "Devin",
         "OpenAI Codex",
@@ -127,8 +140,8 @@
       "id": "ai-modern-tooling"
     },
     {
-      "title": "Tecnologias de DevOps",
-      "icon": "🔧",
+      "title": "DevOps",
+      "icon": "",
       "skills": [
         "Git",
         "GitHub",
@@ -142,33 +155,33 @@
     },
     {
       "title": "Idiomas",
-      "icon": "🌍",
+      "icon": "",
       "skills": [
-        "Português (Nativo)",
-        "Inglês (Nativo ou Bilíngue)",
-        "Alemão (Profissional Completo)"
+        "Português (nativo)",
+        "Inglês (nativo ou bilíngue)",
+        "Alemão (profissional)"
       ],
       "id": "languages"
     }
   ],
   "experiences": [
     {
-      "company": "Santander Brazil - F1rst Digital Services",
-      "fullName": "Santander Brazil - F1rst Digital Services",
-      "location": "Belo Horizonte, MG - Brasil",
-      "totalPeriod": "05-2021 a Presente (5a 1m)",
+      "company": "Santander Brasil (F1rst Digital Services)",
+      "fullName": "Santander Brasil (F1rst Digital Services)",
+      "location": "Belo Horizonte, MG, Brasil",
+      "totalPeriod": "05-2021 a Presente",
       "type": "main",
       "roles": [
         {
-          "title": "Engenheiro de Dados Sênior",
+          "title": "Engenheiro de dados sênior",
           "period": "02-2024 a Presente",
           "responsibilities": [
-            "Liderança técnica em migração large-scale de pipelines SAS/Oracle → Azure + Databricks com AI-augmented engineering, conduzindo a execução de forma autônoma.",
-            "Piloto interno de coding agents (Devin) no Santander — primeiro uso de agente de código autônomo no banco, fundação para escalar a prática.",
-            "Padronização de Spec-Driven Development + TDD aplicado ao desenvolvimento com AI no contexto de engenharia de dados.",
-            "Disseminação de práticas de AI tooling (GitHub Copilot, Claude Code, Codex) entre times técnicos do domínio.",
-            "Arquitetura e implementação de pipelines de streaming de replicação de dados transacionais do IBM DB2 para Amazon Aurora via Kafka/MSK CDC.",
-            "Desenvolvimento de pipelines Databricks (arquitetura medallion) nos domínios Contas & Tarifas e Finanças."
+            "Lidero a migração de pipelines de SAS e Oracle para Azure e Databricks.",
+            "Participei do piloto interno do Devin, o primeiro agente de código autônomo usado no banco.",
+            "Padronizei Spec-Driven Development e TDD no código de pipelines escrito com agentes.",
+            "Ensinei outros times do domínio a usar GitHub Copilot e Claude Code.",
+            "Projetei e implementei a replicação de dados transacionais do IBM DB2 para o Amazon Aurora com CDC sobre Kafka e Amazon MSK.",
+            "Desenvolvi pipelines em Databricks com arquitetura medallion para o domínio de Contas e Tarifas em 2024 e para o de Finanças em 2025."
           ],
           "skills": [
             "Data Architecture",
@@ -185,29 +198,29 @@
             "Devin",
             "Windsurf",
             "Spec-Driven Development",
-            "TDD com AI"
+            "TDD com IA"
           ],
           "highlightProject": {
-            "title": "Migração SAS → Azure + Databricks",
-            "body": "Conduzindo solo a re-arquitetura de pipelines de dados críticos rodando em SAS para a stack moderna Azure Data Factory + Databricks com arquitetura medallion. Substitui processos batch caros e lentos por pipelines elásticos. Toolchain de execução: Windsurf + Devin para geração de código, GitHub Copilot para edição interativa, Claude Code para refactors e revisões maiores. Ferramentas auxiliares construídas in-house para acelerar análise de SAS legacy e geração de specs de migração.",
+            "title": "Migração de SAS para Azure e Databricks",
+            "body": "Conduzo sozinho a migração de pipelines que rodavam em SAS para Azure Data Factory e Databricks, com arquitetura medallion. Os processos em lote do SAS eram caros e lentos. O código novo é gerado com Windsurf e Devin. Uso o GitHub Copilot para editar e o Claude Code para as revisões maiores. Também escrevi ferramentas que analisam o SAS antigo e geram as especificações de cada migração.",
             "impact": [
-              "Redução do tempo de migração: 12 meses → 2 meses (SLA de execução do projeto)",
-              "Execução solo viabilizada por AI-augmented engineering",
-              "Stack legacy SAS → Azure Data Factory + Databricks (arquitetura medallion)",
-              "Piloto de Devin no banco — fundação para escalar a prática"
+              "O prazo de execução do projeto caiu de 12 para 2 meses.",
+              "Fiz a migração sozinho com Windsurf e Devin.",
+              "O SAS deu lugar a Azure Data Factory e Databricks.",
+              "Primeiro uso do Devin dentro do banco."
             ]
           },
           "id": "santander-brazil-f1rst-digital-services-senior-data-engineer-02-2024-to-present"
         },
         {
-          "title": "Engenheiro de Dados Pleno",
+          "title": "Engenheiro de dados pleno",
           "period": "07-2022 a 02-2024",
           "responsibilities": [
-            "Domínio de Sistemas Internos — Plano de Descontinuidade Operacional e migração para nuvem.",
-            "Migração de sistemas on-premises (Cloudera) para Azure + Databricks.",
-            "Configuração de ADLS, Key Vault, Azure Data Factory, Event Hub e Service Principals.",
-            "Desenvolvimento de pipelines com Databricks (Python, SQL, Scala) e BMC Control-M para orquestração.",
-            "Implementação de Data Mesh e arquitetura Medallion para sistemas internos."
+            "Trabalhei no domínio de Sistemas Internos, no Plano de Descontinuidade Operacional do banco.",
+            "Migrei sistemas do Cloudera local para Azure e Databricks.",
+            "Configurei ADLS, Key Vault, Azure Data Factory, Event Hub e Service Principals.",
+            "Escrevi pipelines em Databricks com Python e SQL. A orquestração ficava no BMC Control-M.",
+            "Apliquei Data Mesh e arquitetura medallion nesses sistemas."
           ],
           "skills": [
             "Python",
@@ -226,13 +239,13 @@
           "id": "santander-brazil-f1rst-digital-services-mid-level-data-engineer-07-2022-to-02-2024"
         },
         {
-          "title": "Engenheiro de Dados Júnior",
+          "title": "Engenheiro de dados júnior",
           "period": "05-2021 a 07-2022",
           "responsibilities": [
-            "Domínio de Finanças — inicialmente monitorando e mantendo pipelines batch construídos em Hadoop/Spark/Hive.",
-            "Desenvolvimento de pipelines ETL para relatórios financeiros e regulatórios com PySpark e SQL.",
-            "Automação de file watchers e transferências de arquivos com Shell scripting e orquestração BMC Control-M.",
-            "Trabalho em metodologia Scrum/Kanban com práticas de CI/CD."
+            "Comecei no domínio de Finanças. Monitorava pipelines em lote que rodavam em Hadoop com Spark e Hive.",
+            "Escrevi pipelines de ETL em PySpark e SQL para relatórios financeiros e regulatórios.",
+            "Automatizei file watchers e transferências de arquivos com Shell e BMC Control-M.",
+            "Trabalhei com Scrum e Kanban em times que usavam CI/CD."
           ],
           "skills": [
             "Python",
@@ -256,16 +269,16 @@
     {
       "company": "Trie Engenharia",
       "fullName": "Trie Engenharia",
-      "location": "Belo Horizonte, MG - Brasil (Remoto)",
+      "location": "Belo Horizonte, MG, Brasil (remoto)",
       "totalPeriod": "11-2020 a 05-2021",
       "type": "main",
       "roles": [
         {
-          "title": "Analista de Dados Jr",
+          "title": "Analista de dados júnior",
           "period": "11-2020 a 05-2021",
           "responsibilities": [
-            "Participação em ferramenta Python para ingestão e processamento de dados usando arquitetura Lambda para a indústria de cimento — dados de plantas industriais e colaboradores alimentando dashboards, relatórios e BI.",
-            "Desenvolvimento de extensão JupyterLab em Python (back-end) e React (front-end) integrando com software CFD OpenFOAM para simulação de fornos de cimento."
+            "Ajudei a escrever uma ferramenta em Python com arquitetura Lambda para a indústria de cimento. Os dados alimentavam painéis e relatórios.",
+            "Desenvolvi uma extensão do JupyterLab com Python no back-end e React no front-end. Ela se ligava ao OpenFOAM para simular fornos de cimento."
           ],
           "skills": [
             "Python",
@@ -287,20 +300,20 @@
     {
       "company": "Colégio Técnico Inconfidentes Álvares Maciel",
       "fullName": "Colégio Técnico Inconfidentes Álvares Maciel",
-      "location": "Ouro Preto, MG - Brasil",
+      "location": "Ouro Preto, MG, Brasil",
       "totalPeriod": "04-2015 a 07-2018 (3a 4m)",
       "type": "minor",
       "roles": [
         {
-          "title": "Professor Auxiliar",
+          "title": "Professor auxiliar",
           "period": "04-2015 a 07-2018",
           "responsibilities": [
-            "Ministrou aulas de Mecânica Industrial, Eletrotécnica e Segurança do Trabalho para alunos do ensino técnico vocacional.",
-            "Disciplinas principais: Programação de Máquinas CNC (processos auxiliados por computador e manufatura integrada).",
-            "Introdução à Hidráulica e Pneumática (software de simulação FluidSIM).",
-            "Desenho Técnico II (AutoCAD).",
-            "Introdução à Informática (conceitos básicos, sistemas operacionais, MS Office).",
-            "Matemática Aplicada à Eletrotécnica."
+            "Dei aulas nos cursos técnicos de Mecânica Industrial e de Eletrotécnica.",
+            "Ensinei programação de máquinas CNC.",
+            "Ensinei hidráulica e pneumática com o simulador FluidSIM.",
+            "Dei a disciplina de Desenho Técnico II com AutoCAD.",
+            "Apresentei sistemas operacionais e MS Office na disciplina de informática.",
+            "Lecionei matemática aplicada à eletrotécnica."
           ],
           "skills": [
             "Didática",
@@ -322,17 +335,17 @@
     {
       "company": "Universidade Federal de Ouro Preto",
       "fullName": "Universidade Federal de Ouro Preto",
-      "location": "Ouro Preto, MG - Brasil",
+      "location": "Ouro Preto, MG, Brasil",
       "totalPeriod": "08-2016 a 08-2017 (1a 1m)",
       "type": "minor",
       "roles": [
         {
-          "title": "Assistente de Laboratório",
+          "title": "Assistente de laboratório",
           "period": "08-2016 a 08-2017",
           "responsibilities": [
-            "Desenvolvedor de hardware para sistemas de controle e eletrônica de potência.",
-            "Desenvolvedor de firmware em C embarcado em microcontrolador para projeto de forno a gás para testes térmicos.",
-            "Implementação de sistema de controle de temperatura baseado em tempo para o forno."
+            "No laboratório da UFOP desenvolvi hardware para sistemas de controle e eletrônica de potência.",
+            "Escrevi em C o firmware do microcontrolador de um forno a gás usado em testes térmicos.",
+            "Implementei o controle de temperatura do forno."
           ],
           "skills": [
             "C Embarcado",
@@ -354,16 +367,16 @@
     {
       "company": "Analógica Instrumentação e Controle",
       "fullName": "Analógica Instrumentação e Controle",
-      "location": "Belo Horizonte, MG - Brasil",
+      "location": "Belo Horizonte, MG, Brasil",
       "totalPeriod": "01-2015 a 02-2015 (2m)",
       "type": "minor",
       "roles": [
         {
-          "title": "Estagiário de Verão",
+          "title": "Estagiário de verão",
           "period": "01-2015 a 02-2015",
           "responsibilities": [
-            "Desenvolvimento de software para aquisição de dados aplicado ao gerenciamento de inventário em postos de combustível.",
-            "Implementação da interface entre Raspberry Pi e TLS-300 (dispositivo de medição de parâmetros de tanques) usando Python."
+            "Desenvolvi em Python o software que lia os tanques de postos de combustível e controlava o estoque.",
+            "Liguei um Raspberry Pi ao TLS-300, o aparelho que mede os tanques."
           ],
           "skills": [
             "Python",
@@ -385,13 +398,13 @@
   ],
   "education": {
     "degreeLevel": "Bacharelado",
-    "degreeField": "Engenharia de Controle e Automação / Mecatrônica",
+    "degreeField": "Engenharia de Controle e Automação (Mecatrônica)",
     "institution": "Universidade Federal de Ouro Preto",
-    "location": "MG - Brasil",
+    "location": "Ouro Preto, MG, Brasil",
     "period": "08/2018",
-    "courseworkLabel": "Disciplinas relevantes",
+    "courseworkLabel": "Disciplinas",
     "coursework": "Python, C/C++, sistemas embarcados, projeto de sistemas de controle, robótica e IA",
-    "thesisLabel": "Trabalho de Conclusão de Curso",
+    "thesisLabel": "Trabalho de conclusão de curso",
     "thesis": "Análise da Dinâmica e Projeto de Controladores de Temperatura para Chuveiros Elétricos.",
     "thesisLink": "https://www.monografias.ufop.br/handle/35400000/1342",
     "id": "education-universidade-federal-de-ouro-preto"
@@ -406,7 +419,7 @@
       "level": "Foundational",
       "icon": "images/badges/aws_practitioner.png",
       "link": "#",
-      "description": "Certificação fundamental em IA e machine learning na AWS, incluindo IA generativa, IA responsável e serviços de IA/ML da AWS.",
+      "description": "Fundamentos de IA e de aprendizado de máquina nos serviços da AWS.",
       "priority": 1,
       "id": "aws-aws-ai-practitioner"
     },
@@ -419,7 +432,7 @@
       "level": "Associate",
       "icon": "images/badges/aws_solutions_architect_associate.png",
       "link": "https://www.credly.com/badges/3d7aeb44-78db-430f-8103-550f89660989/public_url",
-      "description": "Certificação em arquitetura de soluções na AWS, cobrindo design de sistemas distribuídos, alta disponibilidade, tolerância a falhas e otimização de custos. Inclui serviços como EC2, VPC, S3, RDS, Lambda e CloudFormation.",
+      "description": "Cobre o projeto de sistemas distribuídos na AWS com alta disponibilidade.",
       "priority": 2,
       "id": "aws-aws-solutions-architect"
     },
@@ -432,7 +445,7 @@
       "level": "B1",
       "icon": "",
       "link": "#",
-      "description": "Certificação de idioma alemão no nível B1 (Intermediário), demonstrando habilidade de comunicação profissional completa em alemão.",
+      "description": "Alemão no nível B1, intermediário.",
       "priority": 3,
       "id": "languages-curso-de-alemao-nivel-b1"
     },
@@ -445,7 +458,7 @@
       "level": "Associate",
       "icon": "images/badges/aws_data_engineer_associate.png",
       "link": "https://www.credly.com/badges/831befd4-10d8-47db-97c7-021b3915be1f/linked_in?t=ss25e1",
-      "description": "Certificação avançada em engenharia de dados na AWS, cobrindo pipelines, ETL, armazenamento e análise de dados em escala. Inclui serviços como Glue, Redshift, Kinesis, EMR e Lake Formation.",
+      "description": "Engenharia de dados na AWS com Glue, Redshift, Kinesis e EMR.",
       "priority": 4,
       "id": "aws-aws-data-engineer"
     },
@@ -458,7 +471,7 @@
       "level": "Associate",
       "icon": "images/databricks_de_associate.png",
       "link": "https://credentials.databricks.com/dd82d9bc-fa36-4ea2-8e27-5683c0623401#acc.IaG8HjC2",
-      "description": "Especialização em engenharia de dados com Apache Spark, Delta Lake e arquiteturas de dados modernas. Cobre ETL, streaming, performance tuning e governança de dados.",
+      "description": "Engenharia de dados com Apache Spark e Delta Lake no Databricks.",
       "priority": 5,
       "id": "databricks-spark-data-engineer-associate"
     },
@@ -471,7 +484,7 @@
       "level": "Associate",
       "icon": "images/databricks_spark_dev.png",
       "link": "https://credentials.databricks.com/c7fa2bce-f333-4b95-a92d-36a5921b71f8#acc.HpcOW6i5",
-      "description": "Certificação em desenvolvimento de aplicações Apache Spark para processamento distribuído de dados. Inclui DataFrame API, SQL, RDD e otimização de performance.",
+      "description": "Aplicações em Apache Spark com a API de DataFrames e Spark SQL.",
       "priority": 6,
       "id": "databricks-spark-developer-associate"
     },
@@ -484,7 +497,7 @@
       "level": "Foundational",
       "icon": "images/badges/aws_practitioner.png",
       "link": "https://www.credly.com/badges/7b3fe40d-4525-4b6b-bd1f-be2c90bfbac4/linked_in?t=seidpj",
-      "description": "Certificação fundamental cobrindo conceitos básicos da AWS Cloud, serviços principais, segurança, arquitetura e melhores práticas de custo.",
+      "description": "Conceitos básicos da nuvem da AWS.",
       "priority": 7,
       "id": "aws-aws-cloud-practitioner"
     },
@@ -497,7 +510,7 @@
       "level": "Fundamentals",
       "icon": "images/badges/airflow_fundamentals.png",
       "link": "https://www.credly.com/badges/8b32e72a-de5c-4625-9c69-6b8d6669e18d/linked_in?t=s0dqu1",
-      "description": "Certificação em orquestração de workflows com Apache Airflow para automação de pipelines de dados. Cobre DAGs, operadores, sensores e melhores práticas.",
+      "description": "Orquestração de pipelines com DAGs no Apache Airflow.",
       "priority": 8,
       "id": "others-apache-airflow-fundamentals"
     },
@@ -510,7 +523,7 @@
       "level": "Associate",
       "icon": "images/dp-203.png",
       "link": "https://learn.microsoft.com/api/credentials/share/pt-br/MarcoAurelioMenezes-1325/30F1ECB9883A367D?sharingId=6EB3B3C8CB10453A",
-      "description": "Certificação em engenharia de dados no Azure, cobrindo Azure Data Factory, Synapse Analytics, Data Lake Storage e serviços de streaming.",
+      "description": "Dados no Azure com Data Factory e Synapse Analytics.",
       "priority": 9,
       "id": "azure-azure-data-engineer-associate"
     },
@@ -523,7 +536,7 @@
       "level": "Fundamentals",
       "icon": "images/az-900.png",
       "link": "https://learn.microsoft.com/api/credentials/share/pt-br/MarcoAurelioMenezes-1325/597D7B171F02B812?sharingId=6EB3B3C8CB10453A",
-      "description": "Certificação fundamental do Microsoft Azure cobrindo conceitos de cloud computing, serviços principais e modelos de preços.",
+      "description": "Conceitos de computação em nuvem no Azure.",
       "priority": 10,
       "id": "azure-azure-fundamentals"
     },
@@ -536,7 +549,7 @@
       "level": "Advanced",
       "icon": "images/badges/santander-dea.svg",
       "link": "#",
-      "description": "Certificação interna avançada em engenharia de dados do Santander Brasil. Ranking top 10 após caso técnico e exame abrangendo Big Data, Cloud e arquiteturas distribuídas.",
+      "description": "Certificação interna do Santander Brasil em engenharia de dados. Fiquei entre os 10 primeiros depois de um caso técnico e de uma prova.",
       "priority": 11,
       "id": "data-master-santander-data-engineer"
     }
@@ -544,165 +557,165 @@
   "projectsV2": {
     "index": {
       "title": "Projetos",
-      "description": "Uma seleção de projetos que construí — de ecossistemas de agentes de IA a portfólio de engenharia de dados e jogos com meu filho."
+      "description": "Projetos que fiz fora do banco: dadaia-workspace, rand-engine, este site e os jogos com meu filho Tauan."
     },
     "list": [
       {
-    "slug": "dadaia-workspace",
-    "kind": "library",
-    "hero": {
-      "title": "dadaia-workspace",
-      "tagline": "Workspace local, orientado a especificações, que dá aos agentes de IA contexto atual, um ciclo de vida governado por documentos e limites anti-slop.",
-      "media": [
-        {
-          "type": "video",
-          "alt": "Um terminal executa dadaia-workspace init para um diretório chamado demo com o harness claude e imprime Harness: claude. Listar demo mostra .agents, AGENTS.md, .claude e .dadaia. Executar doctor em demo imprime exit 0.",
-          "caption": "Um comando cria um workspace, e doctor termina com exit 0.",
-          "desktop": {
-            "webm": "/assets/projects/dadaia-workspace/init-workspace-desktop-1af02b68.webm",
-            "mp4": "/assets/projects/dadaia-workspace/init-workspace-desktop-6d0ae768.mp4",
-            "poster": "/assets/projects/dadaia-workspace/init-workspace-desktop-6b93b4a0.webp",
-            "width": 1280,
-            "height": 720
-          },
-          "phone": {
-            "webm": "/assets/projects/dadaia-workspace/init-workspace-phone-3c95cfe4.webm",
-            "mp4": "/assets/projects/dadaia-workspace/init-workspace-phone-d0f4bc0f.mp4",
-            "poster": "/assets/projects/dadaia-workspace/init-workspace-phone-537dc10d.webp",
-            "width": 720,
-            "height": 900
-          }
-        }
-      ]
-    },
-    "card": {
-      "cover": "/assets/projects/dadaia-workspace/init-workspace-desktop-6b93b4a0.webp",
-      "summary": "CLI local-first no PyPI: uma pasta por workspace, seis harnesses de agentes e um ciclo de vida governado por documentos.",
-      "tech": [
-        "Python",
-        "Claude Code",
-        "Codex",
-        "SDD",
-        "Multi-agent"
-      ]
-    },
-    "seo": {
-      "title": "dadaia-workspace, um workspace spec-driven para agentes de IA — Marco Menezes",
-      "description": "dadaia-workspace é uma CLI local-first no PyPI que dá a agentes de IA contexto atual, um ciclo de vida governado por documentos e limites anti-slop em seis harnesses."
-    },
-    "pypi": {
-      "package": "dadaia-workspace",
-      "version": "0.4.7",
-      "tagPrefix": "v",
-      "installCommand": "uvx dadaia-workspace init <dir> --harness <name>"
-    },
-    "sections": [
-      {
-        "id": "demand-to-merge",
-        "title": "Da demanda ao merge",
-        "body": "Um conjunto escolhido passa por um grill, depois SPEC, PLAN e TASKS. Uma tarefa é reservada por vez e só é marcada após o APPROVED do revisor; depois, o fechamento faz o merge de feature em develop.",
-        "media": [
-          {
-            "type": "svg",
-            "alt": "Da demanda ao merge: conjunto escolhido, grill, SPEC PLAN TASKS, uma tarefa reservada por vez, marcada só após APPROVED, depois fechamento com o merge de feature em develop.",
-            "caption": "Cada etapa espera pela anterior.",
-            "light": "/assets/projects/dadaia-workspace/demand-to-merge-light-eb742783.svg",
-            "dark": "/assets/projects/dadaia-workspace/demand-to-merge-dark-083e75fb.svg"
-          }
-        ]
-      },
-      {
-        "id": "gate-refuses",
-        "title": "O gate recusa",
-        "body": "O pre-gate bloqueia uma execução do dadaia fora do venv do workspace. Sua recusa nomeia o comando bloqueado e traz uma linha de correção.",
-        "media": [
-          {
-            "type": "video",
-            "alt": "Um terminal cria um workspace chamado w e depois envia ao pre-gate uma chamada Bash para dadaia doctor. O gate imprime uma recusa VENV GUARD que nomeia o comando bloqueado, dadaia doctor, e uma linha de correção, .dadaia/.venv/bin/dadaia doctor.",
-            "caption": "Um comando bloqueado, uma linha de correção.",
-            "desktop": {
-              "webm": "/assets/projects/dadaia-workspace/gate-refuses-desktop-73b4eb8d.webm",
-              "mp4": "/assets/projects/dadaia-workspace/gate-refuses-desktop-7598bf67.mp4",
-              "poster": "/assets/projects/dadaia-workspace/gate-refuses-desktop-ec80096d.webp",
-              "width": 1280,
-              "height": 720
-            },
-            "phone": {
-              "webm": "/assets/projects/dadaia-workspace/gate-refuses-phone-43cf7cc9.webm",
-              "mp4": "/assets/projects/dadaia-workspace/gate-refuses-phone-e26ac069.mp4",
-              "poster": "/assets/projects/dadaia-workspace/gate-refuses-phone-3f84164e.webp",
-              "width": 720,
-              "height": 900
+        "slug": "dadaia-workspace",
+        "kind": "library",
+        "hero": {
+          "title": "dadaia-workspace",
+          "tagline": "CLI que prepara uma pasta de trabalho para agentes de código. As regras ficam em AGENTS.md e um gate bloqueia o que elas proíbem.",
+          "media": [
+            {
+              "type": "video",
+              "alt": "Um terminal executa dadaia-workspace init para um diretório chamado demo com o harness claude e imprime Harness: claude. Listar demo mostra .agents, AGENTS.md, .claude e .dadaia. Executar doctor em demo imprime exit 0.",
+              "caption": "Um comando cria um workspace, e doctor termina com exit 0.",
+              "desktop": {
+                "webm": "/assets/projects/dadaia-workspace/init-workspace-desktop-1af02b68.webm",
+                "mp4": "/assets/projects/dadaia-workspace/init-workspace-desktop-6d0ae768.mp4",
+                "poster": "/assets/projects/dadaia-workspace/init-workspace-desktop-6b93b4a0.webp",
+                "width": 1280,
+                "height": 720
+              },
+              "phone": {
+                "webm": "/assets/projects/dadaia-workspace/init-workspace-phone-3c95cfe4.webm",
+                "mp4": "/assets/projects/dadaia-workspace/init-workspace-phone-d0f4bc0f.mp4",
+                "poster": "/assets/projects/dadaia-workspace/init-workspace-phone-537dc10d.webp",
+                "width": 720,
+                "height": 900
+              }
             }
-          }
-        ]
-      },
-      {
-        "id": "six-harnesses",
-        "title": "Seis harnesses",
-        "body": "A lei em AGENTS.md é escrita uma vez e lida pelo Claude Code, Codex, Kimi Code, Cursor, Devin e GitHub Copilot. Um harness difere apenas na serialização: nomes de eventos, arquivo de hook e formato da resposta.",
-        "media": [
+          ]
+        },
+        "card": {
+          "cover": "/assets/projects/dadaia-workspace/init-workspace-desktop-6b93b4a0.webp",
+          "summary": "CLI no PyPI. Uma pasta por workspace e as mesmas regras em 6 harnesses.",
+          "tech": [
+            "Python",
+            "Claude Code",
+            "Codex",
+            "SDD",
+            "Multi-agent"
+          ]
+        },
+        "seo": {
+          "title": "dadaia-workspace | Marco Menezes",
+          "description": "dadaia-workspace é uma CLI publicada no PyPI. Ela cria a pasta de trabalho de agentes como Claude Code e Codex. O gate dela bloqueia escritas proibidas."
+        },
+        "pypi": {
+          "package": "dadaia-workspace",
+          "version": "0.4.7",
+          "tagPrefix": "v",
+          "installCommand": "uvx dadaia-workspace init <dir> --harness <name>"
+        },
+        "sections": [
           {
-            "type": "svg",
-            "alt": "Uma lei, AGENTS.md, projetada em seis harnesses: Claude Code, Codex, Kimi Code, Cursor, Devin e GitHub Copilot.",
-            "caption": "Uma lei, seis harnesses.",
-            "light": "/assets/projects/dadaia-workspace/six-harnesses-light-5cd46b2d.svg",
-            "dark": "/assets/projects/dadaia-workspace/six-harnesses-dark-04e97be9.svg"
-          }
-        ]
-      },
-      {
-        "id": "try",
-        "title": "Experimente",
-        "code": "uvx dadaia-workspace@{version} init demo --harness claude | tail -n 3"
-      },
-      {
-        "id": "why",
-        "title": "Por que existe",
-        "body": "Uma sessão de agente precisa do contexto atual de um projeto e de limites claros. dadaia-workspace prende a sessão a um projeto, injeta a memória e o estado de release desse projeto, e um gate pré-ferramenta bloqueia as escritas que a sessão não pode fazer, cada recusa com uma linha de correção."
-      },
-      {
-        "id": "facts",
-        "title": "Fatos",
-        "items": [
-          {
-            "label": "Linguagem",
-            "value": "Python ^3.12",
-            "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/blob/{tag}/pyproject.toml"
+            "id": "demand-to-merge",
+            "title": "Como uma demanda chega ao merge",
+            "body": "Um conjunto de demandas passa por um grill, depois por SPEC, PLAN e TASKS. Só uma tarefa fica reservada por vez. Ela é marcada depois do APPROVED do revisor. O fechamento junta feature em develop.",
+            "media": [
+              {
+                "type": "svg",
+                "alt": "Diagrama em seis etapas. Conjunto escolhido, grill, SPEC PLAN TASKS, uma tarefa reservada por vez, marcação após APPROVED, fechamento com merge de feature em develop.",
+                "caption": "Cada etapa espera pela anterior.",
+                "light": "/assets/projects/dadaia-workspace/demand-to-merge-light-eb742783.svg",
+                "dark": "/assets/projects/dadaia-workspace/demand-to-merge-dark-083e75fb.svg"
+              }
+            ]
           },
           {
-            "label": "Licença",
-            "value": "MIT",
-            "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/blob/{tag}/LICENSE"
+            "id": "gate-refuses",
+            "title": "O gate recusa",
+            "body": "O pre-gate bloqueia o comando dadaia quando ele roda fora do venv do workspace. A recusa traz uma linha de correção.",
+            "media": [
+              {
+                "type": "video",
+                "alt": "Um terminal cria um workspace chamado w e depois envia ao pre-gate uma chamada Bash para dadaia doctor. O gate imprime uma recusa VENV GUARD com o comando bloqueado (dadaia doctor) e a linha de correção (.dadaia/.venv/bin/dadaia doctor).",
+                "caption": "Um comando bloqueado, uma linha de correção.",
+                "desktop": {
+                  "webm": "/assets/projects/dadaia-workspace/gate-refuses-desktop-73b4eb8d.webm",
+                  "mp4": "/assets/projects/dadaia-workspace/gate-refuses-desktop-7598bf67.mp4",
+                  "poster": "/assets/projects/dadaia-workspace/gate-refuses-desktop-ec80096d.webp",
+                  "width": 1280,
+                  "height": 720
+                },
+                "phone": {
+                  "webm": "/assets/projects/dadaia-workspace/gate-refuses-phone-43cf7cc9.webm",
+                  "mp4": "/assets/projects/dadaia-workspace/gate-refuses-phone-e26ac069.mp4",
+                  "poster": "/assets/projects/dadaia-workspace/gate-refuses-phone-3f84164e.webp",
+                  "width": 720,
+                  "height": 900
+                }
+              }
+            ]
           },
           {
-            "label": "Harnesses",
-            "value": "Claude Code, Codex, Kimi Code, Cursor, Devin, GitHub Copilot",
-            "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/blob/{tag}/README.md"
+            "id": "six-harnesses",
+            "title": "Seis harnesses",
+            "body": "A lei em AGENTS.md é escrita uma vez e lida pelo Claude Code, Codex, Kimi Code, Cursor, Devin e GitHub Copilot. Os 6 harnesses diferem só no formato dos eventos e do arquivo de hook.",
+            "media": [
+              {
+                "type": "svg",
+                "alt": "A lei de AGENTS.md ligada a cada um dos seis harnesses.",
+                "caption": "A mesma lei nos seis harnesses.",
+                "light": "/assets/projects/dadaia-workspace/six-harnesses-light-5cd46b2d.svg",
+                "dark": "/assets/projects/dadaia-workspace/six-harnesses-dark-04e97be9.svg"
+              }
+            ]
           },
           {
-            "label": "Papéis de agente",
-            "value": "3: revisor de código, engenheiro de produto, engenheiro de software",
-            "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/tree/{tag}/dadaia_workspace/public/agents"
+            "id": "try",
+            "title": "Experimente",
+            "code": "uvx dadaia-workspace@{version} init demo --harness claude | tail -n 3"
+          },
+          {
+            "id": "why",
+            "title": "Por que existe",
+            "body": "Um agente como o Claude Code começa cada sessão sem saber o estado do projeto. O dadaia-workspace liga a sessão a um projeto e entrega a memória e o estado de release dele. As escritas proibidas param no gate."
+          },
+          {
+            "id": "facts",
+            "title": "Ficha técnica",
+            "items": [
+              {
+                "label": "Linguagem",
+                "value": "Python ^3.12",
+                "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/blob/{tag}/pyproject.toml"
+              },
+              {
+                "label": "Licença",
+                "value": "MIT",
+                "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/blob/{tag}/LICENSE"
+              },
+              {
+                "label": "Harnesses",
+                "value": "Claude Code, Codex, Kimi Code, Cursor, Devin, GitHub Copilot",
+                "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/blob/{tag}/README.md"
+              },
+              {
+                "label": "Papéis de agente",
+                "value": "3: revisor de código, engenheiro de produto, engenheiro de software",
+                "href": "https://github.com/marcoaureliomenezes/dadaia-workspace/tree/{tag}/dadaia_workspace/public/agents"
+              }
+            ]
           }
-        ]
-      }
-    ],
-    "links": {
-      "repo": "https://github.com/marcoaureliomenezes/dadaia-workspace",
-      "pypi": "https://pypi.org/project/dadaia-workspace/"
-    }
+        ],
+        "links": {
+          "repo": "https://github.com/marcoaureliomenezes/dadaia-workspace",
+          "pypi": "https://pypi.org/project/dadaia-workspace/"
+        }
       },
       {
         "slug": "portifolio",
         "kind": "meta",
         "hero": {
           "title": "Arquitetura deste portfólio",
-          "tagline": "Como este site é construído, hospedado e mantido."
+          "tagline": "Como este site é feito e hospedado."
         },
         "card": {
           "cover": "/assets/projects/portifolio/cover-541d649e.svg",
-          "summary": "Site de portfólio construído com React + Vite, hospedado na AWS com S3 + CloudFront + Route53, com pipeline CI/CD via GitHub Actions + OIDC.",
+          "summary": "Site em React e Vite. Fica na AWS, em S3 com CloudFront. O deploy sai do GitHub Actions com OIDC.",
           "tech": [
             "React",
             "TypeScript",
@@ -712,39 +725,39 @@
           ]
         },
         "seo": {
-          "title": "Arquitetura deste portfólio — Marco Menezes",
-          "description": "Stack, infra terraform, custos mensais e decisões arquiteturais do site marco-menezes.com."
+          "title": "Arquitetura deste portfólio | Marco Menezes",
+          "description": "Tecnologias, Terraform, custos mensais e decisões de arquitetura do site marco-menezes.com."
         },
         "diagram": "/assets/projects/portifolio/architecture-light-ebbd2299.svg",
-        "diagramAlt": "Diagrama de infraestrutura do portfólio: S3, CloudFront, Route53, GitHub Actions CI/CD.",
+        "diagramAlt": "Diagrama da infraestrutura deste site, com S3, CloudFront, Route53 e GitHub Actions.",
         "sections": [
           {
             "id": "overview",
             "title": "Visão geral",
-            "body": "Este portfólio é uma aplicação React SPA hospedada na AWS. O frontend é construído com Vite e servido via CloudFront com OAC sobre S3. A infraestrutura é gerenciada com Terraform e o deploy automatizado via GitHub Actions com OIDC."
+            "body": "Este portfólio é uma SPA em React hospedada na AWS. O Vite gera o frontend, que o CloudFront serve a partir de um bucket S3 com OAC. A infraestrutura fica no Terraform e o GitHub Actions faz o deploy com OIDC."
           },
           {
             "id": "engineering",
             "title": "Engenharia",
-            "body": "Zero long-lived AWS keys: autenticação via OIDC direto do GitHub Actions. Dois ambientes (stage + prod) com pipeline idêntico. Testes automáticos com Vitest + RTL + Playwright + LHCI antes de qualquer deploy."
+            "body": "O GitHub Actions se autentica na AWS por OIDC, sem chave de longa duração. Stage e prod usam o mesmo pipeline. Antes de cada deploy rodam testes com Vitest, RTL, Playwright e LHCI."
           }
         ],
         "stack": [
           {
             "layer": "Frontend",
-            "tech": "React 18 + Vite 7 + TypeScript 5.5"
+            "tech": "React 18, Vite 7, TypeScript 5.5"
           },
           {
             "layer": "UI",
-            "tech": "Tailwind CSS 3 + shadcn/ui (podado)"
+            "tech": "Tailwind CSS 3, shadcn/ui (podado)"
           },
           {
             "layer": "Testes",
-            "tech": "Vitest + RTL + Playwright + LHCI"
+            "tech": "Vitest, RTL, Playwright, LHCI"
           },
           {
             "layer": "Infra",
-            "tech": "S3 (OAC) + CloudFront + ACM + Route53"
+            "tech": "S3 (OAC), CloudFront, ACM, Route53"
           },
           {
             "layer": "IaC",
@@ -752,7 +765,7 @@
           },
           {
             "layer": "CI/CD",
-            "tech": "GitHub Actions com OIDC (sem long-lived keys)"
+            "tech": "GitHub Actions com OIDC, sem chave de longa duração"
           }
         ],
         "costs": [
@@ -779,23 +792,23 @@
         ],
         "decisions": [
           {
-            "title": "React/Vite em vez de Next.js ou Astro",
-            "rationale": "ROI alto para 5 rotas estáticas; sem necessidade de SSR ou edge rendering.",
+            "title": "Por que React e Vite",
+            "rationale": "O site tem 5 rotas estáticas. SSR e edge rendering ficariam sem uso.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/memory/architecture.html"
           },
           {
-            "title": "2 ambientes AWS (stage + prod), dev local",
-            "rationale": "Gate explícito antes de prod sem custo adicional.",
+            "title": "Dois ambientes na AWS, stage e prod",
+            "rationale": "Os 2 ambientes rodam o mesmo pipeline, e stage vem antes de prod. O segundo sai pelo mesmo custo.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/releases/projects-cluster-v1/SPEC.md"
           },
           {
-            "title": "OIDC sem long-lived AWS keys",
-            "rationale": "Sem secrets AWS persistidos; trust restrito ao repo do portfólio.",
+            "title": "Login na AWS por OIDC",
+            "rationale": "Nenhum segredo da AWS fica guardado no GitHub. A role confia só neste repositório.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/releases/projects-cluster-v1/SPEC.md"
           },
           {
-            "title": "CMS-lite no roadmap (não no P0)",
-            "rationale": "Sem redeploy para mudar texto no futuro, sem complexidade extra agora.",
+            "title": "Edição de texto sem deploy fica para depois",
+            "rationale": "Mudar texto sem redeploy está no roadmap. A primeira versão saiu sem essa parte.",
             "spec": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs/releases/projects-cluster-v1/SPEC.md"
           }
         ],
@@ -815,7 +828,7 @@
         },
         "card": {
           "cover": "/assets/projects/tauan-games/cover-96c63ff3.svg",
-          "summary": "Dois jogos de browser construídos com Three.js e Phaser junto com meu filho Tauan — um shooter aéreo e uma recriação do jogo do dinossauro.",
+          "summary": "Dois jogos de navegador feitos com meu filho Tauan. Um é um jogo de nave em Three.js. O outro refaz o jogo do dinossauro do Chrome com Phaser.",
           "tech": [
             "Three.js",
             "Phaser",
@@ -825,8 +838,8 @@
           ]
         },
         "seo": {
-          "title": "tauan-games — Marco Menezes",
-          "description": "Jogos de browser desenvolvidos com Tauan: Aero Fighters (Three.js) e tauan-trex (Phaser)."
+          "title": "tauan-games | Marco Menezes",
+          "description": "Jogos de navegador feitos com Tauan: Aero Fighters (Three.js) e tauan-trex (Phaser)."
         },
         "items": [
           {
@@ -834,7 +847,7 @@
             "title": "Aero Fighters",
             "engine": "Three.js",
             "cover": "/assets/projects/tauan-games/aero-fighters-cover-8145e44e.svg",
-            "body": "Shooter aéreo desenvolvido com Three.js. Nasceu do desejo de criar algo jogável junto com o Tauan, explorando física básica, sprites e controles de teclado no browser.",
+            "body": "Jogo de nave feito com Three.js. Eu e o Tauan usamos o projeto para aprender física básica e controles de teclado.",
             "repo": "https://github.com/marcoaureliomenezes/tauan-games",
             "playUrl": "https://marcoaureliomenezes.github.io/tauan-games/aero-fighters/"
           },
@@ -843,7 +856,7 @@
             "title": "tauan-trex",
             "engine": "Phaser",
             "cover": "/assets/projects/tauan-games/tauan-trex-cover-815faa2e.svg",
-            "body": "Recriação do clássico jogo do dinossauro do Chrome com Phaser, personalizado com elementos criados pelo Tauan. Projeto de fim de semana para aprender eventos de teclado e animação.",
+            "body": "Versão do jogo do dinossauro do Chrome feita com Phaser. Os desenhos são do Tauan. Fizemos em um fim de semana para aprender os eventos de teclado do Phaser.",
             "repo": "https://github.com/marcoaureliomenezes/tauan-games",
             "playUrl": "https://marcoaureliomenezes.github.io/tauan-games/tauan-trex/"
           }
@@ -854,12 +867,12 @@
         "kind": "library",
         "hero": {
           "title": "rand-engine",
-          "tagline": "Dados sintéticos a partir de uma especificação declarativa, para lotes e streaming.",
+          "tagline": "Biblioteca Python que gera dados sintéticos a partir de uma especificação.",
           "media": [
             {
               "type": "video",
-              "alt": "Um terminal executa um comando Python. Ele cria um DataGenerator a partir de uma especificação de duas colunas, age como inteiro de 18 a 80 e plan como free ou pro, com seed 42 e 5 linhas, e imprime uma tabela com as colunas age e plan e 5 linhas.",
-              "caption": "Entra uma especificação, sai um DataFrame com seed.",
+              "alt": "Um terminal executa um comando Python. O comando cria um DataGenerator com seed 42 para 5 linhas. A coluna age é um inteiro de 18 a 80. Já plan vale free ou pro. A saída é uma tabela de 5 linhas com age e plan.",
+              "caption": "Uma especificação vira um DataFrame com seed.",
               "desktop": {
                 "webm": "/assets/projects/rand-engine/spec-to-dataframe-desktop-e74c34e8.webm",
                 "mp4": "/assets/projects/rand-engine/spec-to-dataframe-desktop-489d4b89.mp4",
@@ -887,8 +900,8 @@
           ]
         },
         "seo": {
-          "title": "rand-engine — Marco Menezes",
-          "description": "rand-engine — biblioteca Python open-source no PyPI que gera dados sintéticos com seed a partir de uma especificação declarativa."
+          "title": "rand-engine | Marco Menezes",
+          "description": "rand-engine é uma biblioteca Python de código aberto, publicada no PyPI. Ela gera dados sintéticos com seed."
         },
         "pypi": {
           "package": "rand-engine",
@@ -899,11 +912,11 @@
           {
             "id": "related-tables",
             "title": "Tabelas relacionadas",
-            "body": "Tabelas relacionadas compartilham a especificação da pk do pai com a fk do filho, então as chaves permanecem consistentes. Aqui orders.customer_id é uma fk para a pk customer_id de customers.",
+            "body": "A fk da tabela filha usa a mesma especificação da pk da tabela pai. As chaves batem entre as duas tabelas. Aqui orders.customer_id é uma fk para a pk customer_id de customers.",
             "media": [
               {
                 "type": "svg",
-                "alt": "Duas tabelas. A tabela customers tem customer_id, marcada como pk, e city, com as linhas 1 Rio, 2 Recife e 3 Rio. A tabela orders tem order_id, marcada como pk, e customer_id, marcada como fk, com os pedidos 1, 2 e 3 apontando para os clientes 2, 1 e 2.",
+                "alt": "Duas tabelas. Em customers há as colunas customer_id (pk) e city. As cidades são Rio nas linhas 1 e 3 e Recife na linha 2. A tabela orders tem order_id (pk) e customer_id (fk). Dois pedidos apontam para o cliente 2 e um para o cliente 1.",
                 "caption": "orders.customer_id é uma chave estrangeira para customers.customer_id. As linhas desenhadas são ilustrativas.",
                 "light": "/assets/projects/rand-engine/related-tables-light-d0080420.svg",
                 "dark": "/assets/projects/rand-engine/related-tables-dark-096fac75.svg"
@@ -913,11 +926,11 @@
           {
             "id": "event-stream",
             "title": "Streams de eventos",
-            "body": "stream_dict retorna um gerador infinito de dicts, e quem chama é que o interrompe. Seu event_id é um pk que continua entre microlotes, então seus valores nunca se repetem.",
+            "body": "stream_dict retorna um gerador infinito de dicts. Quem chama decide quando parar. O event_id é uma pk que continua entre microlotes, então os valores dele nunca se repetem.",
             "media": [
               {
                 "type": "svg",
-                "alt": "Um gerador criado com DataGenerator(spec, seed=1).size(10).stream_dict() emite registros um após o outro, com event_id 1, 2, 3 e 4, cada um ao lado de um campo timestamp_created, e um rótulo diz que ele nunca termina.",
+                "alt": "Um gerador criado com DataGenerator(spec, seed=1).size(10).stream_dict() emite registros em sequência. Os registros trazem event_id de 1 a 4 e um campo timestamp_created. Um rótulo avisa que ele nunca termina.",
                 "caption": "Cada registro traz o próximo event_id, e o stream nunca termina.",
                 "light": "/assets/projects/rand-engine/event-stream-light-439624ee.svg",
                 "dark": "/assets/projects/rand-engine/event-stream-dark-6ccf0809.svg"
@@ -927,12 +940,12 @@
           {
             "id": "files-in-parts",
             "title": "Arquivos em partes",
-            "body": "Gravar com numFiles acima de 1 salva uma pasta de arquivos parciais em vez de um único arquivo. Os valores do pk nunca se repetem entre as partes.",
+            "body": "Com numFiles acima de 1 a gravação gera uma pasta de arquivos parciais. Os valores da pk nunca se repetem entre as partes.",
             "media": [
               {
                 "type": "video",
-                "alt": "Um terminal executa um comando Python que grava 1000 linhas de uma coluna pk chamada id em um arquivo CSV com numFiles igual a 3. Um segundo comando lista a pasta de saída, que contém três arquivos com nomes formados por part_, um id e .csv.",
-                "caption": "Uma gravação, três arquivos parciais.",
+                "alt": "Um comando Python grava 1000 linhas de uma coluna pk chamada id em CSV, com numFiles igual a 3. Depois o terminal lista a pasta de saída, que tem 3 arquivos part_ com extensão .csv.",
+                "caption": "A gravação gera três arquivos parciais.",
                 "desktop": {
                   "webm": "/assets/projects/rand-engine/files-in-parts-desktop-4ff6ac5a.webm",
                   "mp4": "/assets/projects/rand-engine/files-in-parts-desktop-b405c89e.mp4",
@@ -958,7 +971,7 @@
           {
             "id": "why",
             "title": "Por que existe",
-            "body": "Pipelines precisam de dados de teste, com nulos e anomalias sob demanda. Tabelas relacionadas mantêm suas chaves pk e fk consistentes entre lotes, streams e arquivos."
+            "body": "Escrevi o rand-engine para testar pipelines com dados que posso controlar. Nulos e anomalias entram pela especificação. As chaves pk e fk batem entre tabelas, tanto em lote quanto em streaming."
           },
           {
             "id": "facts",
@@ -1003,14 +1016,14 @@
     "linkPypi": "PyPI",
     "linkDocs": "Documentação",
     "howTitle": "Como funciona",
-    "factsTitle": "Fatos"
+    "factsTitle": "Ficha técnica"
   },
-  "featuredProjectsTitle": "Projetos em Destaque",
-  "seeAllProjects": "Todos →",
-  "earlierLabel": "Anteriormente",
-  "detailsOpen": "Detalhes +",
-  "detailsClose": "Detalhes −",
-  "storyOpen": "Ler a história",
-  "storyClose": "Ocultar a história",
-  "impactLabel": "Impacto"
+  "featuredProjectsTitle": "Projetos em destaque",
+  "seeAllProjects": "Ver todos",
+  "earlierLabel": "Antes",
+  "detailsOpen": "Ver detalhes",
+  "detailsClose": "Ocultar detalhes",
+  "storyOpen": "Ler mais",
+  "storyClose": "Ler menos",
+  "impactLabel": "Resultados"
 }
