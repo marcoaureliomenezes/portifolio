@@ -714,7 +714,7 @@
           "tagline": "How this site is built and hosted."
         },
         "card": {
-          "cover": "/assets/projects/portifolio/cover-541d649e.svg",
+          "cover": "/assets/projects/portifolio/cover-7f47daea.svg",
           "summary": "A React and Vite site. It sits on AWS, in S3 behind CloudFront. GitHub Actions deploys it with OIDC.",
           "tech": [
             "React",
@@ -728,7 +728,7 @@
           "title": "Portfolio architecture | Marco Menezes",
           "description": "Technologies, Terraform, monthly costs and architecture decisions of marco-menezes.com."
         },
-        "diagram": "/assets/projects/portifolio/architecture-light-ebbd2299.svg",
+        "diagram": "/assets/projects/portifolio/architecture-light-935a0caa.svg",
         "diagramAlt": "Diagram of this site's infrastructure, with S3, CloudFront, Route53 and GitHub Actions.",
         "sections": [
           {
@@ -817,7 +817,7 @@
           "terraform": "https://github.com/marcoaureliomenezes/portifolio/tree/main/terraform",
           "specs": "https://github.com/marcoaureliomenezes/portifolio/tree/main/specs"
         },
-        "diagramDark": "/assets/projects/portifolio/architecture-dark-dd11b504.svg"
+        "diagramDark": "/assets/projects/portifolio/architecture-dark-113782d3.svg"
       },
       {
         "slug": "tauan-games",
@@ -846,7 +846,7 @@
             "slug": "aero-fighters",
             "title": "Aero Fighters",
             "engine": "Three.js",
-            "cover": "/assets/projects/tauan-games/aero-fighters-cover-8145e44e.svg",
+            "cover": "/assets/projects/tauan-games/aero-fighters-cover-36eab6c2.svg",
             "body": "A spaceship shooter made with Three.js. Tauan and I used it to learn basic physics and keyboard controls.",
             "repo": "https://github.com/marcoaureliomenezes/tauan-games",
             "playUrl": "https://marcoaureliomenezes.github.io/tauan-games/aero-fighters/"
@@ -855,7 +855,7 @@
             "slug": "tauan-trex",
             "title": "tauan-trex",
             "engine": "Phaser",
-            "cover": "/assets/projects/tauan-games/tauan-trex-cover-815faa2e.svg",
+            "cover": "/assets/projects/tauan-games/tauan-trex-cover-3a5d58a1.svg",
             "body": "A version of the Chrome dinosaur game made with Phaser. The drawings are Tauan's. We made it over a weekend to learn Phaser's keyboard events.",
             "repo": "https://github.com/marcoaureliomenezes/tauan-games",
             "playUrl": "https://marcoaureliomenezes.github.io/tauan-games/tauan-trex/"
