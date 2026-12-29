@@ -9,10 +9,6 @@ import { ROUTES } from '../fixtures/routes';
 import { switchLanguage } from '../fixtures/language';
 
 test.describe('Language switch', () => {
-  // Hero heading now shows `heroTagline` (T-FE-WAVE5). Localized strings:
-  //   pt: "AI-augmented data engineering em escala"
-  //   en: "AI-augmented data engineering at scale"
-  //   de: "KI-gestütztes Data Engineering im Maßstab"
   // chromium defaults navigator.language to en-US — seed pt so the pt→en
   // scenario actually starts from Portuguese (T-FE-QUAL-07 resolution order).
   test.beforeEach(async ({ page }) => {
@@ -24,11 +20,11 @@ test.describe('Language switch', () => {
 
     const heroHeading = page.locator('#experiencia h2');
     await expect(heroHeading).toBeVisible();
-    await expect(heroHeading).toContainText('Experiência Profissional');
+    await expect(heroHeading).toContainText('Experiência profissional');
 
     await switchLanguage(page, 'English');
 
-    await expect(heroHeading).toContainText('Professional Experience');
+    await expect(heroHeading).toContainText('Professional experience');
   });
 
   test('E2E-03: trocar en → de muda o texto do hero', async ({ page }) => {
@@ -38,7 +34,7 @@ test.describe('Language switch', () => {
     await expect(heroHeading).toBeVisible();
 
     await switchLanguage(page, 'English');
-    await expect(heroHeading).toContainText('Professional Experience');
+    await expect(heroHeading).toContainText('Professional experience');
 
     await switchLanguage(page, 'Deutsch');
     await expect(heroHeading).toContainText('Berufserfahrung');
@@ -53,8 +49,8 @@ test.describe('Language switch', () => {
     await switchLanguage(page, 'Deutsch');
 
     await expect(heroHeading).toContainText('Berufserfahrung');
-    await expect(heroHeading).not.toContainText('Experiência Profissional');
-    await expect(heroHeading).not.toContainText('Professional Experience');
+    await expect(heroHeading).not.toContainText('Experiência profissional');
+    await expect(heroHeading).not.toContainText('Professional experience');
   });
 
   test('switchLanguage returns only after the new locale content shows', async ({ page }) => {

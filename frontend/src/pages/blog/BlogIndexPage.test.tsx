@@ -68,9 +68,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("BlogIndexPage", () => {
   it.each([
-    ["pt", "Blog", "Notas sobre engenharia de dados e as ferramentas que construo."],
-    ["en", "Blog", "Notes on data engineering and the tools I build."],
-    ["de", "Blog", "Notizen zu Data Engineering und den Werkzeugen, die ich baue."],
+    ["pt", "Blog", "Notas sobre engenharia de dados e ferramentas."],
+    ["en", "Blog", "Notes on data engineering and tools."],
+    ["de", "Blog", "Notizen zu Data Engineering und Werkzeugen."],
   ] as const)("%s lists both posts in the order the index holds them, oldest first, under the blog heading", async (locale, h1, intro) => {
     serveIndex(() => Promise.resolve(new Response(JSON.stringify([...POSTS].reverse()))));
     renderAt("/blog", locale);

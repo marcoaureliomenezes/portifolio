@@ -5,12 +5,12 @@
  * ExperienceCard with title, description body, and SLA impact stats.
  *
  * Observable contract:
- * - The Senior Santander role (Engenheiro de Dados Sênior / Senior Data Engineer)
+ * - The Senior Santander role (Engenheiro de dados sênior / Senior data engineer)
  *   has `highlightProject` populated in WAVE5 JSONs.
  * - After expanding the collapsible, the HighlightProjectBlock must be visible:
- *     - Title: "Migração SAS → Azure + Databricks" (PT) or equivalent
+ *     - Title: "Migração de SAS para Azure e Databricks" (PT) or equivalent
  *     - Body paragraph visible (non-empty)
- *     - At least one impact stat containing "12 meses → 2 meses" / "12 months → 2 months"
+ *     - At least one impact stat containing "12 para 2 meses" / "12 months to 2"
  * - The block uses bg-accent-subtle + border-accent styling tokens (AC from SPEC).
  * - Negative case: the Pleno Santander role does NOT render a HighlightProjectBlock
  *   (it has no `highlightProject` data in the WAVE5 JSONs).
@@ -31,29 +31,29 @@ const LOCALE_HIGHLIGHT = [
   {
     key: 'pt',
     optionLabel: 'Português',
-    heroFragment: 'Data Engineering at Scale',
-    highlightTitle: 'Migração SAS → Azure + Databricks',
-    impactFragment: '12 meses → 2 meses',
-    seniorTriggerText: /Sênior|Senior/,
-    plenoTriggerText: /Pleno/,
+    heroFragment: 'Pipelines de dados em Spark e Databricks',
+    highlightTitle: 'Migração de SAS para Azure e Databricks',
+    impactFragment: '12 para 2 meses',
+    seniorTriggerText: /sênior|senior/i,
+    plenoTriggerText: /pleno/i,
   },
   {
     key: 'en',
     optionLabel: 'English',
-    heroFragment: 'Data Engineering at Scale',
-    highlightTitle: 'SAS → Azure + Databricks Migration',
-    impactFragment: '12 months → 2 months',
-    seniorTriggerText: /Senior Data Engineer/,
-    plenoTriggerText: /Pleno|Mid-level|Data Engineer/,
+    heroFragment: 'Data pipelines on Spark and Databricks',
+    highlightTitle: 'Migration from SAS to Azure and Databricks',
+    impactFragment: '12 months to 2',
+    seniorTriggerText: /Senior data engineer/,
+    plenoTriggerText: /pleno|Mid-level|data engineer/i,
   },
   {
     key: 'de',
     optionLabel: 'Deutsch',
-    heroFragment: 'Data Engineering at Scale',
-    highlightTitle: 'SAS → Azure + Databricks Migration',
-    impactFragment: /12 Monate → 2 Monate|12 months → 2 months|12 monate|monate/i,
+    heroFragment: 'Datenpipelines auf Spark und Databricks',
+    highlightTitle: 'Migration von SAS nach Azure und Databricks',
+    impactFragment: /12 auf 2 Monate/,
     seniorTriggerText: /Senior Data Engineer/,
-    plenoTriggerText: /Pleno|Data Engineer/,
+    plenoTriggerText: /pleno|data engineer/i,
   },
 ] as const;
 
@@ -163,10 +163,10 @@ for (const locale of LOCALE_HIGHLIGHT) {
 // ---------------------------------------------------------------------------
 test('HP-04: HighlightProjectBlock uses accent-subtle background token', async ({ page }) => {
   await page.goto(ROUTES.home);
-  const contentArea = await expandSeniorRole(page, /Sênior|Senior/);
+  const contentArea = await expandSeniorRole(page, /sênior|senior/i);
 
   // Locate the highlight block container by its title text
-  const highlightTitleEl = contentArea.getByText('Migração SAS → Azure + Databricks', { exact: false });
+  const highlightTitleEl = contentArea.getByText('Migração de SAS para Azure e Databricks', { exact: false });
   await expect(highlightTitleEl).toBeVisible();
 
   // Walk up to find the block container with the accent-subtle class
@@ -205,8 +205,8 @@ test('HP-05: HighlightProjectBlock does NOT render for Pleno Santander role', as
   await section.scrollIntoViewIfNeeded();
 
   // Expand the Pleno role (second role in Santander multi-role card)
-  // The trigger contains "Pleno" in PT
-  const plenoTrigger = roleDetailsButton(page, /Pleno/);
+  // The trigger contains "pleno" in PT
+  const plenoTrigger = roleDetailsButton(page, /pleno/i);
 
   // If the Pleno trigger is not found (different locale fallback), skip gracefully
   if (!(await plenoTrigger.isVisible().catch(() => false))) {
@@ -229,14 +229,14 @@ test('HP-05: HighlightProjectBlock does NOT render for Pleno Santander role', as
   await expect(plenoContentArea).toBeVisible();
 
   // The highlight project title should NOT appear in the Pleno content area
-  const highlightTitle = plenoContentArea.getByText('Migração SAS', { exact: false });
+  const highlightTitle = plenoContentArea.getByText('Migração de SAS', { exact: false });
   await expect(
     highlightTitle,
     'HighlightProjectBlock should NOT render in Pleno role (no highlightProject data)'
   ).not.toBeVisible();
 
-  // Also assert the ⚡ Impacto badge is absent
-  const impactBadge = plenoContentArea.getByText('Impacto', { exact: false });
+  // Also assert the Resultados badge is absent
+  const impactBadge = plenoContentArea.getByText('Resultados', { exact: false });
   await expect(
     impactBadge,
     'Impact badge should NOT be present in Pleno role'
@@ -255,8 +255,8 @@ test('HP-06: no financial value (R$) appears anywhere on the page', async ({ pag
 
   const triggers = section
     .locator('[data-testid="role"]')
-    .filter({ hasText: /Sênior|Senior|Pleno|Júnior|Junior/ })
-    .getByRole('button', { name: /^(Details|Detalhes)/ });
+    .filter({ hasText: /sênior|senior|pleno|júnior|junior/i })
+    .getByRole('button', { name: /^(Show details|Hide details|Ver detalhes|Ocultar detalhes|Details (anzeigen|ausblenden))$/ });
   const count = await triggers.count();
   for (let i = 0; i < count; i++) {
     await triggers.nth(i).click().catch(() => {});
@@ -274,7 +274,7 @@ test('HP-06: no financial value (R$) appears anywhere on the page', async ({ pag
 // ---------------------------------------------------------------------------
 test('HP-07: screenshot evidence — HighlightProjectBlock visible in Senior card PT', async ({ page }) => {
   await page.goto(ROUTES.home);
-  await expandSeniorRole(page, /Sênior|Senior/);
+  await expandSeniorRole(page, /sênior|senior/i);
 
   const section = page.locator('#experiencia');
   await section.scrollIntoViewIfNeeded();
@@ -298,7 +298,7 @@ test('HP-08: screenshot evidence — HighlightProjectBlock visible in Senior car
     });
   }
 
-  await expandSeniorRole(page, /Sênior|Senior/);
+  await expandSeniorRole(page, /sênior|senior/i);
 
   const section = page.locator('#experiencia');
   await section.scrollIntoViewIfNeeded();

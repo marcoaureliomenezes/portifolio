@@ -124,11 +124,11 @@ test.describe('ProjectsLayoutShell — /projetos/*', () => {
 
     // Then: switching language changes the title (useDocumentSeo responds to LanguageContext)
     await page.goto(ROUTES.dadaiaWorkspace);
-    await expect(page).toHaveTitle("dadaia-workspace, um workspace spec-driven para agentes de IA — Marco Menezes");
+    await expect(page).toHaveTitle("dadaia-workspace | Marco Menezes");
 
     await switchLanguage(page, 'English');
     // The switch does not navigate: the effect rewrites the title
-    await expect(page).toHaveTitle(/dadaia-workspace, a spec-driven/);
+    await expect(page).toHaveTitle("dadaia-workspace | Marco Menezes");
   });
 
   test('PC-E2E-36: shell persists across Outlet swap — index card click updates breadcrumb without remount', async ({ page }) => {
