@@ -78,7 +78,7 @@ pages get their own served heads from the same build.
   (1200×630, dark with one amber accent, the owner's name and title), as `og:image` and
   `twitter:image`, and links `/blog/rss.xml` as its RSS alternate.
 - `blog/rss.xml` is RSS 2.0, well formed with no post: the channel is titled
-  `<owner> — <blog title>` from `pt.json`'s `siteChrome`, links `/blog`, and has one item per
+  `<owner> | <blog title>` from `pt.json`'s `siteChrome`, links `/blog`, and has one item per
   published post, newest first, with title, absolute link and the same `guid`, an RFC 822
   `pubDate`, description, one `<category>` per tag and `dc:language`.
 - `/blog` and `/blog/:slug` are lazy routes, present whether or not a post exists; both read
