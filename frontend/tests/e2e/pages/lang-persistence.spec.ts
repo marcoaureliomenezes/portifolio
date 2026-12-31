@@ -12,11 +12,10 @@ import { ROUTES } from '../fixtures/routes';
 import { switchLanguage } from '../fixtures/language';
 
 // Hero tagline strings (heroTagline field) used as per language-switch.spec.ts convention
-// portfolio-redesign-v1: the hero tagline is locale-INVARIANT (single approved
-// English headline). The locale signal is the experience section heading.
+// The locale signal is the experience section heading.
 const TAGLINES = {
-  pt: 'Experiência Profissional',
-  en: 'Professional Experience',
+  pt: 'Experiência profissional',
+  en: 'Professional experience',
   de: 'Berufserfahrung',
 } as const;
 

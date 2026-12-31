@@ -79,15 +79,6 @@
       ]
     },
     {
-      "id": "frontend-dependency-advisories",
-      "title": "Clear the frontend dependency advisories",
-      "opened": "2026-12-08",
-      "status": "idea",
-      "description": "npm --prefix frontend audit (read 2026-12-08) reports 7 vulnerabilities in frontend/package-lock.json, 4 moderate, 2 high, 1 critical: cross-spawn 7.0.0-7.1.0 (critical), minimatch 7.4.0-11.0.7 (high, under @sentry/bundler-plugins and @typescript-eslint/typescript-estree), ws 8.0.0-8.22.2 (high), and glob <=14.0.5 (moderate) with rimraf, chrome-launcher and @lhci/cli, which depend on it. npm audit fix covers all but glob, whose offered fix (--force) installs @lhci/cli 0.3.3, a breaking change. The repo's 2 open Dependabot alerts, both development scope on the same lock file: minimatch (high) and glob (medium). Direction: npm audit fix, then an override or a newer @lhci/cli for glob; verify and the CI Lighthouse job stay green.",
-      "provenance": "Main thread intake report of the 0.2.0 rc-1 job reviews, item 270; operator standing order: every finding found is fixed.",
-      "relates": []
-    },
-    {
       "id": "site-chrome-texts-non-empty",
       "title": "The content schema refuses an empty siteChrome text",
       "opened": "2026-12-08",

@@ -51,11 +51,12 @@ he worked, two projects, what he works with, what he is certified in and where h
 - After the employers, one Earlier line under `earlierLabel` lists each `minor` experience in
   content order as `<title>, <company> (<year range>)`, joined by " · ".
 - `lib/formatPeriod.ts` is the one period parser. `formatPeriod` renders
-  `<start> – <end> · <duration>` with months and years from `Intl.DateTimeFormat` and duration
+  `<start> <separator> <end> · <duration>`, the separator being the source's own word ("a", "to",
+  "bis"), with months and years from `Intl.DateTimeFormat` and duration
   units from `Intl.NumberFormat` in the visitor's locale; a trailing "(…)" suffix is dropped and
   the duration recomputed; an open end shows the source's own word ("Presente", "Present",
   "Heute"); an unparsable period renders as written. `yearRange` gives the Earlier line's
-  `2015–18` form, and `yearsSince` the stat line's n.
+  `2015 a 2018` form (both years in full, the source's separator word), and `yearsSince` the stat line's n.
 - Projects: rand-engine then dadaia-workspace, two per row from `md`, one below; the heading
   ends with the link to `/projetos` (`data-testid="see-all-projects"`), labelled by the locale's
   required `seeAllProjects`.

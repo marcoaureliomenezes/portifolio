@@ -101,8 +101,8 @@ test.describe('i18n — Projects cluster routes', () => {
     await switchLanguage(page, 'English');
     await expect(page.locator('h1').first()).not.toBeEmpty();
 
-    // Then: document.title changed
-    await expect(page).toHaveTitle("dadaia-workspace, a spec-driven workspace for AI agents — Marco Menezes");
+    // Then: the title is the product name in every locale, like the h1
+    await expect(page).toHaveTitle("dadaia-workspace | Marco Menezes");
 
     // Then: the purpose line under the h1 changed (the h1 is the product name in every locale)
     await expect(purpose).not.toHaveText(ptPurpose);

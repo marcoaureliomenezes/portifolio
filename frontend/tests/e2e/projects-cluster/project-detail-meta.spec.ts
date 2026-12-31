@@ -50,7 +50,7 @@ test.describe('Detail page — portifolio (kind: meta)', () => {
     await expect(page.locator('h1').first()).not.toBeEmpty();
 
     // Then: title is the project's pt SEO title
-    await expect(page).toHaveTitle("Arquitetura deste portfólio — Marco Menezes");
+    await expect(page).toHaveTitle("Arquitetura deste portfólio | Marco Menezes");
   });
 
   test('PC-E2E-13: theme-aware diagram imgs present for portifolio (rc-2)', async ({ page }) => {

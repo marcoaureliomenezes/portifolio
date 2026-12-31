@@ -1,7 +1,7 @@
 import type { SupportedLanguages } from "@/types/content";
 
 const PRESENT_KEYWORDS = new Set(["presente", "present", "heute"]);
-const SEPARATOR = / (?:a|to|bis) /;
+const SEPARATOR = / (a|to|bis) /;
 
 type YearMonth = { month: number; year: number };
 
@@ -12,9 +12,9 @@ function parseDatePart(s: string): YearMonth | null {
 }
 
 function parseSpan(raw: string) {
-  const [startStr, endStr] = raw.replace(/\s*\([^)]*\)\s*$/, "").split(SEPARATOR);
+  const [startStr, separator, endStr] = raw.replace(/\s*\([^)]*\)\s*$/, "").split(SEPARATOR);
   const start = parseDatePart(startStr);
-  return start && endStr !== undefined ? { start, end: endStr.trim() } : null;
+  return start && endStr !== undefined ? { start, separator, end: endStr.trim() } : null;
 }
 
 function fmtMonth(d: YearMonth, lang: SupportedLanguages): string {
@@ -33,7 +33,8 @@ function fmtDuration(start: YearMonth, end: YearMonth, lang: SupportedLanguages)
 }
 
 /**
- * Renders "Mon YYYY – Mon YYYY · X yrs Y mos" in the locale's words, from the raw dates.
+ * Renders "Mon YYYY to Mon YYYY · X yrs Y mos" in the locale's words, from the raw dates,
+ * joined by the source's own separator word.
  * A trailing "(…)" suffix is dropped and the duration recomputed. An open end renders
  * the source's own word. Returns the input unchanged when it does not parse.
  */
@@ -41,7 +42,7 @@ export function formatPeriod(raw: string, lang: SupportedLanguages): string {
   const span = parseSpan(raw);
   if (!span) return raw;
 
-  const { start, end: endStr } = span;
+  const { start, separator, end: endStr } = span;
   const isPresent = PRESENT_KEYWORDS.has(endStr.toLowerCase());
   const now = new Date();
   const end = isPresent ? { month: now.getMonth() + 1, year: now.getFullYear() } : parseDatePart(endStr);
@@ -50,16 +51,17 @@ export function formatPeriod(raw: string, lang: SupportedLanguages): string {
   const startLabel = fmtMonth(start, lang);
   const endLabel = isPresent ? endStr : fmtMonth(end, lang);
   const duration = fmtDuration(start, end, lang);
-  return duration ? `${startLabel} – ${endLabel} · ${duration}` : `${startLabel} – ${endLabel}`;
+  const period = `${startLabel} ${separator} ${endLabel}`;
+  return duration ? `${period} · ${duration}` : period;
 }
 
-/** "04-2015 a 07-2018" to "2015–18"; the input unchanged when it does not parse or has an open end. */
+/** "04-2015 a 07-2018" to "2015 a 2018"; the input unchanged when it does not parse or has an open end. */
 export function yearRange(raw: string): string {
   const span = parseSpan(raw);
   const end = span && parseDatePart(span.end);
   if (!span || !end) return raw;
   const from = span.start.year;
-  return end.year === from ? `${from}` : `${from}–${String(end.year % 100).padStart(2, "0")}`;
+  return end.year === from ? `${from}` : `${from} ${span.separator} ${end.year}`;
 }
 
 /** Whole years from the earliest parsable start to `now`; 0 when no period parses. */
