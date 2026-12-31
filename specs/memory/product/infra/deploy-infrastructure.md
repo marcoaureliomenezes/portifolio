@@ -99,7 +99,7 @@ project page or a post is served from its own HTML, so a crawler reads its own h
   time and creates the account's GitHub OIDC provider when absent, and no IAM role.
 - `make build` runs `scripts/build_frontend.sh`: `npm install` when `node_modules` is absent,
   `npm run build`, and a failure when `dist/index.html` is missing; `make clean` removes
-  `frontend/dist`. `scripts/setup-deployment.sh` checks a local `npm run build` produces
+  the build's `dist/`. `scripts/setup-deployment.sh` checks a local `npm run build` produces
   `dist/index.html` and writes a Conventional Commits `.gitmessage` template.
 
 ## Boundaries
