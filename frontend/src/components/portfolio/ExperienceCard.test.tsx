@@ -162,7 +162,7 @@ describe("ExperienceCard — employer line", () => {
     render(<ExperienceCard experience={closed} labels={mockLabels} locale="pt" />);
     const h3 = screen.getByRole("heading", { level: 3 });
     expect(h3).toHaveTextContent("Acme Corp");
-    expect(h3).toHaveTextContent("jul. de 2022 – fev. de 2024 · 1 ano 7 meses");
+    expect(h3).toHaveTextContent("jul. de 2022 a fev. de 2024 · 1 ano 7 meses");
     expect(h3).toHaveTextContent("São Paulo");
   });
 

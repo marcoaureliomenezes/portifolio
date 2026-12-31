@@ -12,7 +12,7 @@ const MINOR = [
   "Universidade Federal de Ouro Preto",
   "Analógica Instrumentação e Controle",
 ];
-const german = { pt: "Curso de Alemão", en: "Curso de Alemão", de: "Deutschkurs" };
+const german = { pt: "Curso de Alemão", en: "German course", de: "Deutschkurs" };
 const certNames = (l: (typeof LOCALES)[number]) => [
   "AWS AI Practitioner",
   "AWS Solutions Architect",
@@ -38,31 +38,31 @@ const ONPREM_TITLE = { pt: "Plataformas de dados", en: "Data platforms", de: "Da
 
 const FLAT = {
   pt: {
-    earlierLabel: "Anteriormente",
-    detailsOpen: "Detalhes +",
-    detailsClose: "Detalhes −",
-    storyOpen: "Ler a história",
-    storyClose: "Ocultar a história",
-    impactLabel: "Impacto",
-    seeAllProjects: "Todos →",
+    earlierLabel: "Antes",
+    detailsOpen: "Ver detalhes",
+    detailsClose: "Ocultar detalhes",
+    storyOpen: "Ler mais",
+    storyClose: "Ler menos",
+    impactLabel: "Resultados",
+    seeAllProjects: "Ver todos",
   },
   en: {
     earlierLabel: "Earlier",
-    detailsOpen: "Details +",
-    detailsClose: "Details −",
-    storyOpen: "Read the story",
-    storyClose: "Hide the story",
-    impactLabel: "Impact",
-    seeAllProjects: "All →",
+    detailsOpen: "Show details",
+    detailsClose: "Hide details",
+    storyOpen: "Read more",
+    storyClose: "Read less",
+    impactLabel: "Results",
+    seeAllProjects: "See all",
   },
   de: {
     earlierLabel: "Früher",
-    detailsOpen: "Details +",
-    detailsClose: "Details −",
-    storyOpen: "Die Geschichte lesen",
-    storyClose: "Geschichte ausblenden",
-    impactLabel: "Wirkung",
-    seeAllProjects: "Alle →",
+    detailsOpen: "Details anzeigen",
+    detailsClose: "Details ausblenden",
+    storyOpen: "Mehr lesen",
+    storyClose: "Weniger lesen",
+    impactLabel: "Ergebnisse",
+    seeAllProjects: "Alle ansehen",
   },
 };
 const CERTS_SUFFIX = { pt: "certificações", en: "certifications", de: "Zertifizierungen" };

@@ -390,7 +390,7 @@ describe("LanguageProvider — failed loads (AC3.1, AC3.2)", () => {
       await waitFor(() => screen.getByRole("button", { name: "Set DE" }));
       const before = screen.getByTestId("title").textContent;
       expect(before).toBe(
-        "Engenheiro de Dados | Big Data | Azure | AWS | Databricks",
+        "Engenheiro de dados | Big Data | Azure | AWS | Databricks",
       );
 
       vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
@@ -445,8 +445,8 @@ function StateDisplay() {
 }
 
 describe("LanguageProvider — last switch requested wins (AC3.1)", () => {
-  const EN_TITLE = "Data Engineer | Big Data | Azure | AWS | Databricks";
-  const PT_TITLE = "Engenheiro de Dados | Big Data | Azure | AWS | Databricks";
+  const EN_TITLE = "Data engineer | Big Data | Azure | AWS | Databricks";
+  const PT_TITLE = "Engenheiro de dados | Big Data | Azure | AWS | Databricks";
 
   afterEach(() => {
     vi.unstubAllGlobals();

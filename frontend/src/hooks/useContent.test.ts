@@ -118,7 +118,7 @@ describe("useContent", () => {
 
     await waitFor(() => {
       expect(result.current.language).toBe("en");
-      expect(result.current.content.resumeTitle).toBe("Resume");
+      expect(result.current.content.resumeTitle).toBe("Summary");
     });
   });
 
@@ -185,8 +185,8 @@ describe("useContent", () => {
 
     await waitFor(() => {
       // Our mock sets de.resumeTitle = null.
-      // deepMergeWithFallback returns the en value "Resume".
-      expect(result.current.content.resumeTitle).toBe("Resume");
+      // deepMergeWithFallback returns the en value "Summary".
+      expect(result.current.content.resumeTitle).toBe("Summary");
       expect(result.current.content.resumeTitle).not.toBe("Resumo"); // not pt
     });
   });
@@ -214,9 +214,9 @@ describe("useContent", () => {
     });
 
     await waitFor(() => {
-      expect(result.current.label("resumeTitle")).toBe("Resume");
+      expect(result.current.label("resumeTitle")).toBe("Summary");
       expect(result.current.label("skillsTitle")).toBe("Skills");
-      expect(result.current.label("storyOpen")).toBe("Read the story");
+      expect(result.current.label("storyOpen")).toBe("Read more");
     });
   });
 
@@ -253,9 +253,9 @@ describe("useContent", () => {
     });
 
     await waitFor(() => {
-      expect(result.current.content.resumeTitle).toBe("Resume");
+      expect(result.current.content.resumeTitle).toBe("Summary");
       expect(result.current.content.header.title).toBe(
-        "Data Engineer | Big Data | Azure | AWS | Databricks",
+        "Data engineer | Big Data | Azure | AWS | Databricks",
       );
     });
   });
@@ -267,10 +267,10 @@ describe("useContent", () => {
 
     await waitFor(() => {
       expect(result.current.content.header.title).toBe(
-        "Engenheiro de Dados | Big Data | Azure | AWS | Databricks",
+        "Engenheiro de dados | Big Data | Azure | AWS | Databricks",
       );
       expect(result.current.content.header.title).not.toBe(
-        "Data Engineer | Big Data | Azure | AWS | Databricks",
+        "Data engineer | Big Data | Azure | AWS | Databricks",
       );
     });
   });

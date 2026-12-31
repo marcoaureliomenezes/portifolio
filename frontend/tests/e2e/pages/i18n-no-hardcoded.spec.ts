@@ -24,13 +24,13 @@ import { switchLanguage } from '../fixtures/language';
 const LOCALE_STRINGS = {
   pt: {
     skillsTitle:           'Habilidades',
-    experienceTitle:       'Experiência Profissional',
-    educationTitle:        'Educação',
+    experienceTitle:       'Experiência profissional',
+    educationTitle:        'Formação',
     certificationsTitle:   'Certificações',
   },
   en: {
     skillsTitle:           'Skills',
-    experienceTitle:       'Professional Experience',
+    experienceTitle:       'Professional experience',
     educationTitle:        'Education',
     certificationsTitle:   'Certifications',
   },

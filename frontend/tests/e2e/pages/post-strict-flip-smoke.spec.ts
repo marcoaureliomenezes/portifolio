@@ -66,7 +66,7 @@ test.describe('Post-strict-flip smoke (T-FE-QUAL-01b)', () => {
     await switchLanguage(page, 'English');
 
     // Hero heading must remain visible — proves reactive re-render works post strict-flip
-    await expect(heroHeading).toContainText('at Scale');
+    await expect(heroHeading).toContainText('Data pipelines on Spark');
   });
 
   test('SMOKE-04: scroll reveals main content sections', async ({ page }) => {

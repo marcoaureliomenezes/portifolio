@@ -1,15 +1,15 @@
 /** Shared helpers for `#experiencia` section tests. */
 import { expect, type Locator, type Page } from '@playwright/test';
 
-/** Matches the "Senior Data Engineer" role title across PT, EN, DE. */
-export const SENIOR_ROLE_PATTERN = /Engenheiro de Dados Sênior|Senior Data Engineer/;
+/** Matches the senior data engineer role title across PT, EN, DE. */
+export const SENIOR_ROLE_PATTERN = /Engenheiro de dados sênior|Senior Data Engineer/i;
 
-/** The "Details" button of the role whose article text matches `rolePattern`. */
+/** The details button of the role whose article text matches `rolePattern`. */
 export function roleDetailsButton(page: Page, rolePattern: RegExp): Locator {
   return page
     .locator('#experiencia [data-testid="role"]')
     .filter({ hasText: rolePattern })
-    .getByRole('button', { name: /^(Details|Detalhes)/ })
+    .getByRole('button', { name: /^(Show details|Hide details|Ver detalhes|Ocultar detalhes|Details (anzeigen|ausblenden))$/ })
     .first();
 }
 

@@ -45,6 +45,9 @@ describe("the feed over the fixtures", () => {
     expect(doc.getElementsByTagName("channel")[0].getElementsByTagName("link")[0].textContent).toBe(
       "https://marco-menezes.com/blog",
     );
+    expect(doc.getElementsByTagName("channel")[0].getElementsByTagName("title")[0].textContent).toBe(
+      "Marco Menezes | Blog",
+    );
   });
 
   it("holds the two published posts newest first, the draft absent", () => {

@@ -21,6 +21,6 @@ test.describe('Deep link / SPA fallback', () => {
     await expect(page.locator('body')).not.toBeEmpty();
 
     // Title is the project's pt SEO title (basic SEO)
-    await expect(page).toHaveTitle("dadaia-workspace, um workspace spec-driven para agentes de IA — Marco Menezes");
+    await expect(page).toHaveTitle("dadaia-workspace | Marco Menezes");
   });
 });

@@ -40,11 +40,11 @@ pages get their own served heads from the same build.
   a comma list of slugs (possibly empty), optional `image` (a png, jpg, webp or svg file in the
   folder) and optional `draft` (`true` or `false`). An unknown key, a missing field or a bad value
   fails the build with `<slug>: <field>: <message>`.
-- `scripts/blog-posts.mjs` `readPosts` is the one decider of "published": it validates every
+- `frontend/scripts/blog-posts.mjs` `readPosts` is the one decider of "published": it validates every
   folder, drafts included, drops `draft: true` posts and orders the rest newest first (ties by
   slug); it is the one order decider, and the index data, the feed and the blog index keep its
   order. A draft gets no page, index entry or feed item and does not count for the Blog link.
-- `npm run build` runs `vite build`, then `scripts/build-blog.mjs`, whose `--posts` and
+- `npm run build` runs `vite build`, then `frontend/scripts/build-blog.mjs`, whose `--posts` and
   `--dist` default to `content/blog` and `dist` under the directory it runs in. It also exports
   `buildBlog(postsDir, dist)`; importing it runs nothing. The build finds
   `public/content/pt.json` from the script's own location, whatever the working directory.
@@ -56,7 +56,7 @@ pages get their own served heads from the same build.
   must be `http(s)://`, `SiteRelativeUrl` ([[content-contract]]) or a `#` anchor, else the build
   fails naming the post and the link.
 - Media: `![alt](x.png|jpg|webp|svg)` becomes an `<img>` with its alt and the width and height
-  read from the file (`scripts/image-size.mjs`); `![alt](x.mp4|webm)` becomes a muted, looped,
+  read from the file (`frontend/scripts/image-size.mjs`); `![alt](x.mp4|webm)` becomes a muted, looped,
   `playsinline` `<video>` with controls, `preload="none"`, no autoplay, `aria-label` from the alt
   and the same-named webp, png or jpg poster beside it giving its size. An empty alt, a missing
   file or a clip without a poster fails the build. Each referenced file and the `image` are
@@ -78,7 +78,7 @@ pages get their own served heads from the same build.
   (1200×630, dark with one amber accent, the owner's name and title), as `og:image` and
   `twitter:image`, and links `/blog/rss.xml` as its RSS alternate.
 - `blog/rss.xml` is RSS 2.0, well formed with no post: the channel is titled
-  `<owner> — <blog title>` from `pt.json`'s `siteChrome`, links `/blog`, and has one item per
+  `<owner> | <blog title>` from `pt.json`'s `siteChrome`, links `/blog`, and has one item per
   published post, newest first, with title, absolute link and the same `guid`, an RFC 822
   `pubDate`, description, one `<category>` per tag and `dc:language`.
 - `/blog` and `/blog/:slug` are lazy routes, present whether or not a post exists; both read

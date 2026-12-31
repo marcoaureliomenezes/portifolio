@@ -102,7 +102,7 @@ test('BADGE-01: RoleSkillBadges renders >= 5 badges in Senior Santander card (PT
     'Data Architecture', 'Python', 'SQL', 'Scala', 'Linux',
     'Databricks', 'Apache Spark', 'Azure Data Factory', 'AWS',
     'Claude Code', 'GitHub Copilot', 'Devin', 'Windsurf',
-    'Spec-Driven Development', 'TDD com AI',
+    'Spec-Driven Development', 'TDD com IA',
   ];
 
   let visibleCount = 0;
@@ -163,9 +163,9 @@ test('BADGE-02: skill badges carry category-color classes per skillCategoryColor
 // BADGE-03: badge count is consistent across pt / en / de
 // ---------------------------------------------------------------------------
 const LOCALE_SWITCH_MAP = [
-  { key: 'pt', optionLabel: 'Português', heroFragment: 'Data Engineering at Scale' },
-  { key: 'en', optionLabel: 'English', heroFragment: 'Data Engineering at Scale' },
-  { key: 'de', optionLabel: 'Deutsch', heroFragment: 'Data Engineering at Scale' },
+  { key: 'pt', optionLabel: 'Português', heroFragment: 'Pipelines de dados em Spark e Databricks' },
+  { key: 'en', optionLabel: 'English', heroFragment: 'Data pipelines on Spark and Databricks' },
+  { key: 'de', optionLabel: 'Deutsch', heroFragment: 'Datenpipelines auf Spark und Databricks' },
 ] as const;
 
 const SENIOR_SKILLS_SAMPLE = [
