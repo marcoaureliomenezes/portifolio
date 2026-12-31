@@ -36,7 +36,7 @@ asset they point to. A break fails `verify`.
 
 - `src/lib/schemas/projects.ts` is the one definition of a project: a union on `kind` (`library`,
   `meta`, `games`, `case-study`). `src/types/content.ts` re-exports its types through `z.infer`,
-  and `scripts/content-schema.mjs` imports it into the full content contract.
+  and `frontend/scripts/content-schema.mjs` imports it into the full content contract.
 - A section holds `id`, `title` and optional `body`, `media`, `code` and `items`; an item may
   carry an `href`. `media` is a list, in a section and in the hero alike; each entry is a video
   (desktop and phone cuts, each with webm, mp4, poster, width and height) or an SVG light/dark
@@ -91,7 +91,7 @@ asset they point to. A break fails `verify`.
   folder, and unit tests run it on a copy missing one key and on a copy whose media list entry
   lacks an optional key the other locales carry. It also fails on any string of a locale that
   matches a redaction rule's contextual `pattern`.
-- `scripts/redaction-rules.mjs` is the one home of the AWS identifier shapes: account id,
+- `frontend/scripts/redaction-rules.mjs` is the one home of the AWS identifier shapes: account id,
   CloudFront distribution id, Route53 hosted-zone id, and two S3 bucket-name shapes (a token
   ending with an environment or purpose suffix, and `stage` or `prod` followed by two tokens).
   Each rule holds a bare `shape` and a `pattern`, the shape between the rule's bounds. The parity
