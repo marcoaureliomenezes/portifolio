@@ -16,9 +16,9 @@ const german = { pt: "Curso de Alemão", en: "German course", de: "Deutschkurs" 
 const certNames = (l: (typeof LOCALES)[number]) => [
   "AWS AI Practitioner",
   "AWS Solutions Architect",
-  german[l],
+  "Databricks Data Engineer",
   "AWS Data Engineer",
-  "Spark Data Engineer",
+  german[l],
   "Spark Developer",
   "AWS Cloud Practitioner",
   "Apache Airflow",
@@ -35,6 +35,11 @@ const SKILL_IDS = [
   "languages",
 ];
 const ONPREM_TITLE = { pt: "Plataformas de dados", en: "Data platforms", de: "Datenplattformen" };
+const LANGUAGE_LEVELS = {
+  pt: ["Português (nativo)", "Inglês (B2)", "Alemão (B1)"],
+  en: ["Portuguese (native)", "English (B2)", "German (B1)"],
+  de: ["Portugiesisch (Muttersprache)", "Englisch (B2)", "Deutsch (B1)"],
+};
 
 const FLAT = {
   pt: {
@@ -117,6 +122,10 @@ describe.each(LOCALES)("resume content — %s", (l) => {
   it("orders skill rows by id and renames the on-premises row", () => {
     expect(d.skills.map((s: { id: string }) => s.id)).toEqual(SKILL_IDS);
     expect(d.skills.find((s: { id: string }) => s.id === "on-premises-data-technologies").title).toBe(ONPREM_TITLE[l]);
+  });
+
+  it("holds the English and German levels in the languages row", () => {
+    expect(d.skills.find((s: { id: string }) => s.id === "languages").skills).toEqual(LANGUAGE_LEVELS[l]);
   });
 
   it("carries the new flat keys, the certs suffix and the footer words", () => {
